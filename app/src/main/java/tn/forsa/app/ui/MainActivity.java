@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvCountEmployees;
     private TextView tvCountDepartments;
     private TextView tvCountOpenOpportunities;
+    private TextView tvHomePassportStatus;
     private GridView gvPathways;
     private Button btnOpenPassportHero;
     private Button btnShortcutPassport;
@@ -73,11 +74,13 @@ public class MainActivity extends AppCompatActivity {
         tvCountEmployees = findViewById(R.id.tvCountEmployees);
         tvCountDepartments = findViewById(R.id.tvCountDepartments);
         tvCountOpenOpportunities = findViewById(R.id.tvCountOpenOpportunities);
+        tvHomePassportStatus = findViewById(R.id.tvHomePassportStatus);
         gvPathways = findViewById(R.id.gvPathways);
         btnOpenPassportHero = findViewById(R.id.btnOpenPassportHero);
         btnShortcutPassport = findViewById(R.id.btnShortcutPassport);
         btnShortcutAdvisors = findViewById(R.id.btnShortcutAdvisors);
         btnShortcutPlan = findViewById(R.id.btnShortcutPlan);
+        AnimationHelper.attachTouchScale(btnOpenPassportHero, btnShortcutPassport, btnShortcutAdvisors, btnShortcutPlan);
     }
 
     private void refreshCounters(boolean animate) {
@@ -93,6 +96,16 @@ public class MainActivity extends AppCompatActivity {
             tvCountEmployees.setText(String.valueOf(empCount));
             tvCountDepartments.setText(String.valueOf(deptCount));
             tvCountOpenOpportunities.setText(String.valueOf(oppCount));
+        }
+
+        if (DataStore.currentStudent != null && DataStore.currentStudent.getMsd() >= 0
+                && DataStore.currentStudent.getAgeOnSept2027() > 0) {
+            tvHomePassportStatus.setText(getString(
+                    R.string.home_passport_ready_format,
+                    DataStore.currentStudent.getMsd()
+            ));
+        } else {
+            tvHomePassportStatus.setText(R.string.home_passport_incomplete);
         }
     }
 

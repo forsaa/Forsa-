@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_card_rounded"
+    android:background="@drawable/bg_card_interactive"
+    android:elevation="2dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="12dp">
@@ -67,22 +68,24 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- Edit and Delete action icons -->
+    <!-- Edit and Delete action icons (48dp touch targets per Material guidelines) -->
     <ImageButton
         android:id="@+id/btnRowEdit"
-        android:layout_width="38dp"
-        android:layout_height="38dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/cd_edit_employee"
+        android:padding="12dp"
         android:src="@android:drawable/ic_menu_edit"
         app:tint="@color/color_primary" />
 
     <ImageButton
         android:id="@+id/btnRowDelete"
-        android:layout_width="38dp"
-        android:layout_height="38dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/cd_delete_employee"
+        android:padding="12dp"
         android:src="@android:drawable/ic_menu_delete"
         app:tint="@color/color_accent_red" />
 

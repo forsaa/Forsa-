@@ -10,6 +10,7 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,6 +24,7 @@ import java.util.Locale;
 import tn.forsa.app.R;
 import tn.forsa.app.data.DataStore;
 import tn.forsa.app.model.Student;
+import tn.forsa.app.util.AnimationHelper;
 
 /**
  * Role: Allows the Tunisian Licence (BAC+3) student to fill and edit their Student Passport.
@@ -40,6 +42,7 @@ public class PassportActivity extends AppCompatActivity {
 
     private ImageButton btnBackPassport;
     private TextView tvPassportMsdPreview;
+    private ProgressBar pbMsdGauge;
     private EditText etStudentName;
     private EditText etInstitution;
     private EditText etSpecialization;
@@ -83,6 +86,7 @@ public class PassportActivity extends AppCompatActivity {
     private void bindViews() {
         btnBackPassport = findViewById(R.id.btnBackPassport);
         tvPassportMsdPreview = findViewById(R.id.tvPassportMsdPreview);
+        pbMsdGauge = findViewById(R.id.pbMsdGauge);
         etStudentName = findViewById(R.id.etStudentName);
         etInstitution = findViewById(R.id.etInstitution);
         etSpecialization = findViewById(R.id.etSpecialization);
@@ -285,8 +289,10 @@ public class PassportActivity extends AppCompatActivity {
         if (bac != null && l1 != null && l2 != null) {
             double msd = (0.5 * bac + l1 + l2) / 2.5;
             tvPassportMsdPreview.setText(getString(R.string.passport_msd_value_format, msd));
+            AnimationHelper.animateProgress(pbMsdGauge, (int) Math.round(msd * 100.0));
         } else {
             tvPassportMsdPreview.setText(R.string.passport_msd_missing);
+            AnimationHelper.animateProgress(pbMsdGauge, 0);
         }
     }
 
@@ -308,7 +314,7 @@ public class PassportActivity extends AppCompatActivity {
         btnBackPassport.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();
+                AnimationHelper.finishAnimated(PassportActivity.this);
             }
         });
 

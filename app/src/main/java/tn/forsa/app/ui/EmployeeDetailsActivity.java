@@ -19,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import tn.forsa.app.R;
 import tn.forsa.app.data.DataStore;
 import tn.forsa.app.model.Employee;
+import tn.forsa.app.util.AnimationHelper;
 
 /**
  * Role: Displays the complete profile of one guidance-office advisor with Edit and Delete actions.
@@ -101,7 +102,7 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
         btnBackDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();
+                AnimationHelper.finishAnimated(EmployeeDetailsActivity.this);
             }
         });
 

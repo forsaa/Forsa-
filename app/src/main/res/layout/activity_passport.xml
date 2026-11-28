@@ -18,10 +18,11 @@
 
         <ImageButton
             android:id="@+id/btnBackPassport"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/btn_back"
+            android:padding="12dp"
             android:src="@android:drawable/ic_media_previous"
             app:tint="@color/color_white" />
 
@@ -81,13 +82,23 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/color_text_primary"
-                    android:textSize="20sp"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/pbMsdGauge"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="8dp"
+                    android:max="2000"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/bg_progress_track" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="6dp"
                     android:text="@string/passport_msd_formula"
                     android:textColor="@color/color_text_secondary"
                     android:textSize="11sp" />

@@ -7,10 +7,12 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 
@@ -23,6 +25,7 @@ import tn.forsa.app.model.EligibilityResult;
 import tn.forsa.app.model.Employee;
 import tn.forsa.app.model.Opportunity;
 import tn.forsa.app.util.AnimationHelper;
+import tn.forsa.app.util.CompatibilityArcView;
 import tn.forsa.app.util.EligibilityUiHelper;
 
 /**
@@ -38,10 +41,12 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
     private TextView tvDetailTitle;
     private TextView tvDetailInstitution;
     private TextView tvDetailMeta;
+    private CompatibilityArcView arcCompatibility;
     private TextView tvDetailCompatibility;
     private TextView tvDetailFormalReasons;
     private TextView tvDetailPersonalFit;
     private TextView tvDocsCounter;
+    private ProgressBar pbDocsProgress;
     private ListView lvDocuments;
     private TextView tvDetailDeadlineText;
     private TextView tvDetailFunding;
@@ -81,10 +86,12 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         tvDetailTitle = findViewById(R.id.tvDetailTitle);
         tvDetailInstitution = findViewById(R.id.tvDetailInstitution);
         tvDetailMeta = findViewById(R.id.tvDetailMeta);
+        arcCompatibility = findViewById(R.id.arcCompatibility);
         tvDetailCompatibility = findViewById(R.id.tvDetailCompatibility);
         tvDetailFormalReasons = findViewById(R.id.tvDetailFormalReasons);
         tvDetailPersonalFit = findViewById(R.id.tvDetailPersonalFit);
         tvDocsCounter = findViewById(R.id.tvDocsCounter);
+        pbDocsProgress = findViewById(R.id.pbDocsProgress);
         lvDocuments = findViewById(R.id.lvDocuments);
         tvDetailDeadlineText = findViewById(R.id.tvDetailDeadlineText);
         tvDetailFunding = findViewById(R.id.tvDetailFunding);
@@ -105,6 +112,10 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         tvDetailMeta.setText(opportunity.getCategoryLabel() + " • Année " + opportunity.getAcademicYear());
         tvDetailCompatibility.setText(
                 getString(R.string.opp_compatibility_label, result.getCompatibilityPercent())
+        );
+        arcCompatibility.setCompatibility(
+                result.getCompatibilityPercent(),
+                getArcColorForStatus(result.getStatus())
         );
 
         tvDetailFormalReasons.setText(formatBulletLines(result.getReasons()));
@@ -151,13 +162,26 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
             }
         }
         tvDocsCounter.setText(getString(R.string.opp_docs_counter_format, ready, docs.size()));
+        int pct = docs.isEmpty() ? 0 : Math.round((ready * 100f) / docs.size());
+        AnimationHelper.animateProgress(pbDocsProgress, pct);
+    }
+
+    private int getArcColorForStatus(EligibilityResult.Status status) {
+        if (status == EligibilityResult.Status.ELIGIBLE) {
+            return ContextCompat.getColor(this, R.color.color_eligible);
+        } else if (status == EligibilityResult.Status.POTENTIALLY_ELIGIBLE) {
+            return ContextCompat.getColor(this, R.color.color_potential);
+        } else if (status == EligibilityResult.Status.NOT_ELIGIBLE) {
+            return ContextCompat.getColor(this, R.color.color_accent_red);
+        }
+        return ContextCompat.getColor(this, R.color.color_insufficient);
     }
 
     private void setupButtons() {
         btnBackOppDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();
+                AnimationHelper.finishAnimated(OpportunityDetailsActivity.this);
             }
         });
 

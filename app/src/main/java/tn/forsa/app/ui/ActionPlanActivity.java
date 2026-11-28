@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,6 +27,7 @@ import tn.forsa.app.util.BottomNavHelper;
 public class ActionPlanActivity extends AppCompatActivity {
 
     private TextView tvPlanProgress;
+    private ProgressBar pbPlanProgress;
     private Button btnEditPassportFromPlan;
     private ListView lvActionPlan;
     private TextView tvEmptyPlan;
@@ -56,6 +58,7 @@ public class ActionPlanActivity extends AppCompatActivity {
 
     private void bindViews() {
         tvPlanProgress = findViewById(R.id.tvPlanProgress);
+        pbPlanProgress = findViewById(R.id.pbPlanProgress);
         btnEditPassportFromPlan = findViewById(R.id.btnEditPassportFromPlan);
         lvActionPlan = findViewById(R.id.lvActionPlan);
         tvEmptyPlan = findViewById(R.id.tvEmptyPlan);
@@ -108,6 +111,8 @@ public class ActionPlanActivity extends AppCompatActivity {
             }
         }
         tvPlanProgress.setText(getString(R.string.plan_progress_format, done, planItems.size()));
+        int pct = planItems.isEmpty() ? 0 : Math.round((done * 100f) / planItems.size());
+        AnimationHelper.animateProgress(pbPlanProgress, pct);
     }
 
     private void navigateFromAction(ActionItem item) {

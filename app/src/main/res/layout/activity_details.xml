@@ -18,10 +18,11 @@
 
         <ImageButton
             android:id="@+id/btnBackDetails"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/btn_back"
+            android:padding="12dp"
             android:src="@android:drawable/ic_media_previous"
             app:tint="@color/color_white" />
 

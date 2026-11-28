@@ -102,6 +102,12 @@ public class BottomNavHelper {
         icon.setColorFilter(color);
         label.setTextColor(color);
         label.setTypeface(null, isActive ? Typeface.BOLD : Typeface.NORMAL);
+        View tabParent = (View) icon.getParent();
+        if (tabParent != null) {
+            tabParent.setBackgroundResource(isActive ? R.drawable.bg_nav_pill : 0);
+        }
+        icon.setScaleX(isActive ? 1.08f : 1.0f);
+        icon.setScaleY(isActive ? 1.08f : 1.0f);
     }
 
     private static void openActivityIfPresent(Activity activity, String className) {
