@@ -11,36 +11,37 @@
     <string name="nav_coming_soon">Disponible dans la prochaine phase !</string>
 
     <!-- Main Dashboard (Phase 2) -->
-    <string name="home_welcome">Marhbe bik fi Forsa !</string>
-    <string name="home_welcome_subtitle">Ton assistant d\'orientation basé sur les règles officielles après la Licence (BAC+3).</string>
-    <string name="home_passport_cta">Mon Passeport Étudiant</string>
-    <string name="home_passport_ready_format">Passeport complet • MSD : %.2f / 20</string>
-    <string name="home_passport_incomplete">Passeport à compléter (notes ou âge)</string>
+    <string name="home_welcome">Marhbe bik !</string>
+    <string name="home_welcome_format">Marhbe bik, %1$s !</string>
+    <string name="home_welcome_subtitle">Win mechi ba3d el Licence ? Vérifie tes vraies chances selon les règles officielles, sans bluff.</string>
+    <string name="home_passport_cta">Ouvrir mon Passeport</string>
+    <string name="home_passport_ready_format">Passeport prêt • MSD : %.2f / 20</string>
+    <string name="home_passport_incomplete">Complète tes notes pour calculer ta MSD</string>
     <string name="home_stats_advisors">Conseillers</string>
-    <string name="home_stats_departments">Départements</string>
+    <string name="home_stats_departments">Pôles</string>
     <string name="home_stats_open_opps">Ouvertes</string>
-    <string name="home_section_pathways">Choisis ta voie (4 parcours)</string>
-    <string name="home_section_shortcuts">Accès rapides</string>
+    <string name="home_section_pathways">4 pistes après la Licence</string>
+    <string name="home_section_shortcuts">Accès rapide</string>
     <string name="shortcut_passport">Passeport</string>
     <string name="shortcut_advisors">Conseillers</string>
     <string name="shortcut_plan">Plan 90j</string>
 
     <!-- 4 Pathways -->
     <string name="pathway_master_title">Master en Tunisie</string>
-    <string name="pathway_master_sub">Mastères pros &amp; recherche (ISET, universités)</string>
+    <string name="pathway_master_sub">ISET &amp; facs (dossiers, choix)</string>
     <string name="pathway_abroad_title">Études à l\'étranger</string>
-    <string name="pathway_abroad_sub">Bourse 50/26, Erasmus Mundus</string>
+    <string name="pathway_abroad_sub">Bourse 50/26, Erasmus+</string>
     <string name="pathway_job_title">Emploi</string>
-    <string name="pathway_job_sub">CIVP, postes junior IT &amp; stages</string>
+    <string name="pathway_job_sub">CIVP, postes junior &amp; PFE</string>
     <string name="pathway_freelance_title">Carrière indépendante</string>
     <string name="pathway_freelance_sub">Freelance, remote &amp; portfolio</string>
 
     <!-- Honesty rules card -->
-    <string name="honesty_title">Nos engagements de transparence</string>
-    <string name="honesty_rule_1">• Aucune recommandation sans source officielle vérifiable.</string>
-    <string name="honesty_rule_2">• Aucune équivalence non vérifiée présentée comme un fait.</string>
-    <string name="honesty_rule_3">• Aucune opportunité expirée affichée comme ouverte.</string>
-    <string name="honesty_rule_4">• Compatibilité avec les critères ≠ probabilité d\'admission.</string>
+    <string name="honesty_title">Nos règles du jeu (zéro bluff)</string>
+    <string name="honesty_rule_1">• Pas de piste sans source officielle (best.rnu.tn, ISET, ANETI).</string>
+    <string name="honesty_rule_2">• Si ton intitulé exact n\'est pas confirmé, on te le dit franchement.</string>
+    <string name="honesty_rule_3">• Une session dépassée reste « Clôturé » — zéro faux espoir.</string>
+    <string name="honesty_rule_4">• Critères respectés ≠ admission garantie (il y a sélection).</string>
 
     <!-- Employees / Advisors list -->
     <string name="employees_title">Conseillers d\'orientation</string>
@@ -99,11 +100,15 @@
 
     <!-- Student Passport (Phase 3) -->
     <string name="passport_title">Passeport Étudiant</string>
-    <string name="passport_subtitle">Profil académique &amp; compétences (BAC+3)</string>
-    <string name="passport_msd_label">Moyenne Spécifique du Dossier (MSD)</string>
-    <string name="passport_msd_formula">Formule officielle : (0.5 × Bac + L1 + L2) / 2.5 • Seuil Bourse 50/26 : 12.50 / 20</string>
-    <string name="passport_msd_missing">À calculer (renseigner Bac, L1 et L2)</string>
+    <string name="passport_subtitle">Tes notes et compétences (tu peux aussi simuler)</string>
+    <string name="passport_btn_demo_fill">Tester avec un profil type L3 MDW</string>
+    <string name="passport_demo_loaded">Profil exemple rempli ! Modifie tes vraies notes à tout moment.</string>
+    <string name="passport_msd_label">Ta MSD (Moyenne Spécifique du Dossier)</string>
+    <string name="passport_msd_formula">Formule officielle : (0.5 × Bac + L1 + L2) / 2.5 • Seuil Bourse 50/26 : 12.50</string>
+    <string name="passport_msd_missing">Entre Bac, L1 et L2 pour voir ta MSD en direct</string>
     <string name="passport_msd_value_format">%.2f / 20</string>
+    <string name="passport_msd_ok">Seuil 12.50 atteint pour la Bourse 50/26 !</string>
+    <string name="passport_msd_gap_format">Il manque %.2f pt pour le seuil 12.50 (Bourse 50/26).</string>
     <string name="passport_section_identity">Parcours universitaire</string>
     <string name="passport_label_name">Nom et prénom</string>
     <string name="passport_hint_name">Ex : Firas Ben Salah</string>
@@ -169,20 +174,26 @@
     <string name="opp_label_source">Source officielle :</string>
     <string name="opp_label_verified">Dernière vérification :</string>
     <string name="opp_label_notes">Notes &amp; points à vérifier :</string>
-    <string name="opp_section_documents">Checklist des documents</string>
+    <string name="opp_section_documents">Ta chemise cartonnée (documents)</string>
     <string name="opp_docs_counter_format">%1$d/%2$d prêts</string>
-    <string name="opp_docs_hint">Appuie sur un document pour changer son statut (Disponible / Manquant / Après présélection).</string>
+    <string name="opp_docs_hint">Touche un papier pour passer de Manquant → Disponible → Après présélection.</string>
     <string name="opp_btn_talk_advisor">Parler à un conseiller</string>
     <string name="opp_not_found">Opportunité introuvable.</string>
     <string name="opp_no_advisor">Aucun conseiller disponible pour ce département.</string>
     <string name="opp_source_open_error">Impossible d\'ouvrir le lien dans le navigateur.</string>
 
+    <!-- Details contact actions -->
+    <string name="details_tap_to_call">Appuyer sur le numéro pour appeler</string>
+    <string name="details_tap_to_email">Appuyer sur l\'email pour écrire</string>
+    <string name="details_no_app_error">Aucune application trouvée pour cette action.</string>
+
     <!-- Action Plan (Phase 6) -->
     <string name="action_plan_title">Tes 90 prochains jours</string>
-    <string name="action_plan_subtitle">Plan d\'action prioritaire généré depuis ton Passeport</string>
-    <string name="plan_progress_format">%1$d/%2$d actions terminées</string>
+    <string name="action_plan_subtitle">Ta feuille de route concrète après la soutenance</string>
+    <string name="plan_progress_format">%1$d/%2$d actions cochées</string>
+    <string name="plan_btn_share">Partager mon plan</string>
     <string name="plan_priority_1">Priorité 1 • Urgent</string>
     <string name="plan_priority_2">Priorité 2 • Important</string>
-    <string name="plan_priority_3">Priorité 3 • Recommandé</string>
-    <string name="plan_empty">Aucune action à afficher pour le moment.</string>
+    <string name="plan_priority_3">Priorité 3 • Bonus</string>
+    <string name="plan_empty">Rien d\'urgent pour le moment — vérifie ton Passeport !</string>
 </resources>

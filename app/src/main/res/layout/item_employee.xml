@@ -76,7 +76,7 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/cd_edit_employee"
         android:padding="12dp"
-        android:src="@android:drawable/ic_menu_edit"
+        android:src="@drawable/ic_edit"
         app:tint="@color/color_primary" />
 
     <ImageButton
@@ -86,7 +86,7 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/cd_delete_employee"
         android:padding="12dp"
-        android:src="@android:drawable/ic_menu_delete"
+        android:src="@drawable/ic_delete"
         app:tint="@color/color_accent_red" />
 
 </LinearLayout>

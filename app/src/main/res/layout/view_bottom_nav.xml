@@ -22,7 +22,7 @@
             android:layout_width="22dp"
             android:layout_height="22dp"
             android:contentDescription="@string/nav_home"
-            android:src="@android:drawable/ic_menu_compass" />
+            android:src="@drawable/ic_nav_home" />
 
         <TextView
             android:id="@+id/tvNavHome"
@@ -48,7 +48,7 @@
             android:layout_width="22dp"
             android:layout_height="22dp"
             android:contentDescription="@string/nav_opportunities"
-            android:src="@android:drawable/ic_menu_agenda" />
+            android:src="@drawable/ic_nav_opportunities" />
 
         <TextView
             android:id="@+id/tvNavOpportunities"
@@ -74,7 +74,7 @@
             android:layout_width="22dp"
             android:layout_height="22dp"
             android:contentDescription="@string/nav_advisors"
-            android:src="@android:drawable/ic_menu_myplaces" />
+            android:src="@drawable/ic_nav_advisors" />
 
         <TextView
             android:id="@+id/tvNavAdvisors"
@@ -100,7 +100,7 @@
             android:layout_width="22dp"
             android:layout_height="22dp"
             android:contentDescription="@string/nav_plan"
-            android:src="@android:drawable/ic_menu_today" />
+            android:src="@drawable/ic_nav_plan" />
 
         <TextView
             android:id="@+id/tvNavPlan"

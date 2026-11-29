@@ -29,6 +29,7 @@ public class ActionPlanActivity extends AppCompatActivity {
     private TextView tvPlanProgress;
     private ProgressBar pbPlanProgress;
     private Button btnEditPassportFromPlan;
+    private Button btnSharePlan;
     private ListView lvActionPlan;
     private TextView tvEmptyPlan;
 
@@ -60,6 +61,7 @@ public class ActionPlanActivity extends AppCompatActivity {
         tvPlanProgress = findViewById(R.id.tvPlanProgress);
         pbPlanProgress = findViewById(R.id.pbPlanProgress);
         btnEditPassportFromPlan = findViewById(R.id.btnEditPassportFromPlan);
+        btnSharePlan = findViewById(R.id.btnSharePlan);
         lvActionPlan = findViewById(R.id.lvActionPlan);
         tvEmptyPlan = findViewById(R.id.tvEmptyPlan);
     }
@@ -83,9 +85,38 @@ public class ActionPlanActivity extends AppCompatActivity {
         btnEditPassportFromPlan.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(ActionPlanActivity.this, PassportActivity.class));
+                AnimationHelper.startActivityAnimated(
+                        ActionPlanActivity.this,
+                        new Intent(ActionPlanActivity.this, PassportActivity.class)
+                );
             }
         });
+
+        btnSharePlan.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                shareActionPlan();
+            }
+        });
+    }
+
+    private void shareActionPlan() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Forsa — Mon plan sur 90 jours\n\n");
+        for (int i = 0; i < planItems.size(); i++) {
+            ActionItem item = planItems.get(i);
+            String mark = item.isCompleted() ? "[OK] " : "[ ] ";
+            sb.append(mark)
+                    .append(i + 1).append(". ")
+                    .append(item.getTitle())
+                    .append(" (").append(item.getTimeframe()).append(")\n")
+                    .append("   ").append(item.getDescription()).append("\n\n");
+        }
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.action_plan_title));
+        shareIntent.putExtra(Intent.EXTRA_TEXT, sb.toString());
+        startActivity(Intent.createChooser(shareIntent, getString(R.string.plan_btn_share)));
     }
 
     private void refreshPlan() {

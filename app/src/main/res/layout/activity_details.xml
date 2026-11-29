@@ -23,7 +23,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/btn_back"
             android:padding="12dp"
-            android:src="@android:drawable/ic_media_previous"
+            android:src="@drawable/ic_back"
             app:tint="@color/color_white" />
 
         <TextView
@@ -125,8 +125,21 @@
                     android:id="@+id/tvDetailsEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/color_text_primary"
-                    android:textSize="15sp" />
+                    android:drawableStart="@drawable/ic_email"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:textColor="@color/color_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/details_tap_to_email"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="11sp" />
 
                 <TextView
                     style="@style/ForsaSectionLabel"
@@ -138,8 +151,21 @@
                     android:id="@+id/tvDetailsPhone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/color_text_primary"
-                    android:textSize="15sp" />
+                    android:drawableStart="@drawable/ic_phone"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:textColor="@color/color_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/details_tap_to_call"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="11sp" />
 
                 <TextView
                     style="@style/ForsaSectionLabel"

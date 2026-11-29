@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
                 android:background="@drawable/bg_card_rounded"
-                android:drawableStart="@android:drawable/ic_menu_search"
+                android:drawableStart="@drawable/ic_search"
                 android:drawablePadding="10dp"
                 android:hint="@string/search_employee_hint"
                 android:imeOptions="actionSearch"
@@ -188,7 +188,7 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="16dp"
             android:contentDescription="@string/cd_add_employee"
-            android:src="@android:drawable/ic_input_add"
+            android:src="@drawable/ic_add"
             app:backgroundTint="@color/color_primary"
             app:tint="@color/color_white" />
     </FrameLayout>

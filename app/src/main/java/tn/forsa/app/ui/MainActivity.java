@@ -30,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_CATEGORY_FILTER = "extra_category_filter";
 
+    private TextView tvWelcomeTitle;
     private TextView tvCountEmployees;
     private TextView tvCountDepartments;
     private TextView tvCountOpenOpportunities;
@@ -71,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void bindViews() {
+        tvWelcomeTitle = findViewById(R.id.tvWelcomeTitle);
         tvCountEmployees = findViewById(R.id.tvCountEmployees);
         tvCountDepartments = findViewById(R.id.tvCountDepartments);
         tvCountOpenOpportunities = findViewById(R.id.tvCountOpenOpportunities);
@@ -96,6 +98,16 @@ public class MainActivity extends AppCompatActivity {
             tvCountEmployees.setText(String.valueOf(empCount));
             tvCountDepartments.setText(String.valueOf(deptCount));
             tvCountOpenOpportunities.setText(String.valueOf(oppCount));
+        }
+
+        if (DataStore.currentStudent != null && DataStore.currentStudent.getName() != null
+                && !DataStore.currentStudent.getName().trim().isEmpty()) {
+            tvWelcomeTitle.setText(getString(
+                    R.string.home_welcome_format,
+                    DataStore.currentStudent.getName().trim()
+            ));
+        } else {
+            tvWelcomeTitle.setText(R.string.home_welcome);
         }
 
         if (DataStore.currentStudent != null && DataStore.currentStudent.getMsd() >= 0

@@ -23,7 +23,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/btn_back"
             android:padding="12dp"
-            android:src="@android:drawable/ic_media_previous"
+            android:src="@drawable/ic_back"
             app:tint="@color/color_white" />
 
         <LinearLayout
@@ -102,6 +102,25 @@
                     android:text="@string/passport_msd_formula"
                     android:textColor="@color/color_text_secondary"
                     android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvPassportMsdThreshold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/color_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnFillDemoProfile"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/passport_btn_demo_fill"
+                    android:textColor="@color/color_primary"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <!-- Academic Info Card -->

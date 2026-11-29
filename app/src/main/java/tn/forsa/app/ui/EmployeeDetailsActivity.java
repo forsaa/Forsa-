@@ -2,6 +2,7 @@ package tn.forsa.app.ui;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -122,6 +123,40 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
             public void onClick(View v) {
                 if (currentEmployee != null) {
                     confirmDelete();
+                }
+            }
+        });
+
+        tvDetailsPhone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (currentEmployee == null || currentEmployee.getTelephone() == null) {
+                    return;
+                }
+                try {
+                    Intent dialIntent = new Intent(Intent.ACTION_DIAL,
+                            Uri.parse("tel:" + currentEmployee.getTelephone().trim()));
+                    startActivity(dialIntent);
+                } catch (Exception e) {
+                    Toast.makeText(EmployeeDetailsActivity.this,
+                            R.string.details_no_app_error, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        tvDetailsEmail.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (currentEmployee == null || currentEmployee.getEmail() == null) {
+                    return;
+                }
+                try {
+                    Intent emailIntent = new Intent(Intent.ACTION_SENDTO,
+                            Uri.parse("mailto:" + currentEmployee.getEmail().trim()));
+                    startActivity(emailIntent);
+                } catch (Exception e) {
+                    Toast.makeText(EmployeeDetailsActivity.this,
+                            R.string.details_no_app_error, Toast.LENGTH_SHORT).show();
                 }
             }
         });

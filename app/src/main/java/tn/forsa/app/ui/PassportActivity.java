@@ -42,7 +42,9 @@ public class PassportActivity extends AppCompatActivity {
 
     private ImageButton btnBackPassport;
     private TextView tvPassportMsdPreview;
+    private TextView tvPassportMsdThreshold;
     private ProgressBar pbMsdGauge;
+    private Button btnFillDemoProfile;
     private EditText etStudentName;
     private EditText etInstitution;
     private EditText etSpecialization;
@@ -86,7 +88,9 @@ public class PassportActivity extends AppCompatActivity {
     private void bindViews() {
         btnBackPassport = findViewById(R.id.btnBackPassport);
         tvPassportMsdPreview = findViewById(R.id.tvPassportMsdPreview);
+        tvPassportMsdThreshold = findViewById(R.id.tvPassportMsdThreshold);
         pbMsdGauge = findViewById(R.id.pbMsdGauge);
+        btnFillDemoProfile = findViewById(R.id.btnFillDemoProfile);
         etStudentName = findViewById(R.id.etStudentName);
         etInstitution = findViewById(R.id.etInstitution);
         etSpecialization = findViewById(R.id.etSpecialization);
@@ -290,9 +294,18 @@ public class PassportActivity extends AppCompatActivity {
             double msd = (0.5 * bac + l1 + l2) / 2.5;
             tvPassportMsdPreview.setText(getString(R.string.passport_msd_value_format, msd));
             AnimationHelper.animateProgress(pbMsdGauge, (int) Math.round(msd * 100.0));
+            if (msd >= 12.5) {
+                tvPassportMsdThreshold.setText(R.string.passport_msd_ok);
+                tvPassportMsdThreshold.setTextColor(ContextCompat.getColor(this, R.color.color_eligible));
+            } else {
+                tvPassportMsdThreshold.setText(getString(R.string.passport_msd_gap_format, 12.5 - msd));
+                tvPassportMsdThreshold.setTextColor(ContextCompat.getColor(this, R.color.color_potential));
+            }
+            tvPassportMsdThreshold.setVisibility(View.VISIBLE);
         } else {
             tvPassportMsdPreview.setText(R.string.passport_msd_missing);
             AnimationHelper.animateProgress(pbMsdGauge, 0);
+            tvPassportMsdThreshold.setVisibility(View.GONE);
         }
     }
 
@@ -315,6 +328,24 @@ public class PassportActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 AnimationHelper.finishAnimated(PassportActivity.this);
+            }
+        });
+
+        btnFillDemoProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AnimationHelper.pulseTap(v);
+                etInstitution.setText("ISET Sfax");
+                etSpecialization.setText("MDW");
+                etExactDegree.setText("Technologies de l'Informatique (option MDW)");
+                etBacAverage.setText("12.80");
+                etL1Average.setText("13.40");
+                etL2Average.setText("14.10");
+                etAgeSept2027.setText("22");
+                etYearsRepeated.setText("0");
+                cbHadInterruption.setChecked(false);
+                cbHasDeployedProject.setChecked(true);
+                Toast.makeText(PassportActivity.this, R.string.passport_demo_loaded, Toast.LENGTH_SHORT).show();
             }
         });
 

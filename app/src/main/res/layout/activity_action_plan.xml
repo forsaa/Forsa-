@@ -86,6 +86,16 @@
                 android:max="100"
                 android:progress="0"
                 android:progressDrawable="@drawable/bg_progress_track" />
+
+            <Button
+                android:id="@+id/btnSharePlan"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/plan_btn_share"
+                android:textColor="@color/color_primary"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <ListView
