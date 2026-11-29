@@ -67,15 +67,24 @@
             android:paddingEnd="@dimen/page_margin">
 
             <!-- Indigo Hero Card with Zellige -->
-            <FrameLayout
+            <tn.forsa.app.design.ZelligeView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero_indigo">
+                android:background="@drawable/bg_hero_indigo"
+                app:cellSize="36dp">
 
-                <tn.forsa.app.design.ZelligeView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    app:cellSize="36dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="12dp"
+                    android:alpha="0.2"
+                    android:fontFamily="@font/noto_naskh_arabic"
+                    android:importantForAccessibility="no"
+                    android:text="توجيه"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="32sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -83,20 +92,43 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView
-                        style="@style/Forsa.Label.OnInk"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/nav_advisors"
-                        android:textColor="@color/terracotta_soft" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/noto_naskh_arabic"
+                            android:text="المستشارون الأكاديميون"
+                            android:textColor="@color/terracotta_soft"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            style="@style/Forsa.Label.OnInk"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/bg_tag"
+                            android:backgroundTint="@color/ink_soft"
+                            android:paddingStart="6dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="6dp"
+                            android:paddingBottom="2dp"
+                            android:text="PÔLES UNIVERSITAIRES"
+                            android:textColor="@color/ink_pale"
+                            android:textSize="8sp" />
+                    </LinearLayout>
 
                     <TextView
                         style="@style/Forsa.Display.OnInk"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="6dp"
                         android:text="@string/employees_title"
-                        android:textSize="24sp" />
+                        android:textSize="22sp" />
 
                     <TextView
                         style="@style/Forsa.Body"
@@ -105,9 +137,41 @@
                         android:layout_marginTop="4dp"
                         android:text="@string/employees_subtitle"
                         android:textColor="@color/ink_muted"
-                        android:textSize="13sp" />
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvActiveSessionsBadge"
+                            style="@style/Forsa.Label.OnInk"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="SESSIONS EN LIGNE DISPONIBLES"
+                            android:textColor="@color/terracotta_soft"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            style="@style/Forsa.Label.OnInk"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_tag"
+                            android:backgroundTint="@color/ink_soft"
+                            android:paddingStart="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="3dp"
+                            android:text="SESSION ACTIVE"
+                            android:textColor="@color/ink_pale"
+                            android:textSize="9sp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </FrameLayout>
+            </tn.forsa.app.design.ZelligeView>
 
             <!-- Search box card -->
             <LinearLayout

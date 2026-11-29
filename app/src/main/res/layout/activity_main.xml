@@ -24,42 +24,74 @@
             app:fillColor="@color/ink_soft"/>
     </FrameLayout>
 
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:fillViewport="true">
+    <ScrollView
+        android:id="@+id/scrollHome"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:descendantFocusability="beforeDescendants"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical">
 
             <!-- HERO: indigo field + tonal pattern + Arabic watermark -->
-            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            <tn.forsa.app.design.ZelligeView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:background="@drawable/bg_hero_indigo">
 
-                <tn.forsa.app.design.ZelligeView
-                    android:layout_width="match_parent" android:layout_height="match_parent"/>
-
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|end" android:layout_marginEnd="-8dp" android:layout_marginBottom="-14dp"
-                    android:alpha="0.14" android:fontFamily="@font/noto_naskh_arabic"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginEnd="-8dp"
+                    android:layout_marginBottom="-14dp"
+                    android:alpha="0.14"
+                    android:fontFamily="@font/noto_naskh_arabic"
                     android:importantForAccessibility="no"
-                    android:text="@string/app_name_ar" android:textColor="@color/ink_muted" android:textSize="120sp"/>
+                    android:text="@string/app_name_ar"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="120sp" />
 
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="20dp" android:paddingBottom="24dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:paddingBottom="24dp">
 
-                    <TextView style="@style/Forsa.Label.OnInk" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="@string/hero_label"/>
-                    <TextView android:id="@+id/tvWelcome" style="@style/Forsa.Display.OnInk"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp" android:text="Marhbe bik, Firas"
-                        android:textSize="30sp"/>
-                    <TextView android:id="@+id/tvHeroSub" style="@style/Forsa.Body"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp" android:text="@string/hero_sub"
-                        android:textColor="@color/ink_muted"/>
+                    <TextView
+                        style="@style/Forsa.Label.OnInk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hero_label" />
+
+                    <TextView
+                        android:id="@+id/tvWelcome"
+                        style="@style/Forsa.Display.OnInk"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Marhbe bik, Firas"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:id="@+id/tvHeroSub"
+                        style="@style/Forsa.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/hero_sub"
+                        android:textColor="@color/ink_muted" />
 
                     <!-- Arch panel: Tunisian door photo clipped to arch + bottom scrim -->
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="164dp"
+                        android:layout_height="180dp"
                         android:layout_marginTop="16dp"
                         android:background="@drawable/bg_arch_panel"
                         android:clipToOutline="true">
@@ -94,6 +126,8 @@
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_tag"
                                 android:backgroundTint="@color/ink"
+                                android:ellipsize="end"
+                                android:maxLines="1"
                                 android:paddingStart="10dp"
                                 android:paddingTop="5dp"
                                 android:paddingEnd="10dp"
@@ -107,12 +141,20 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_tag"
+                                android:backgroundTint="@color/ink"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:paddingStart="8dp"
+                                android:paddingTop="5dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="5dp"
                                 android:textColor="@color/saffron"
                                 android:textSize="10sp" />
                         </LinearLayout>
                     </FrameLayout>
                 </LinearLayout>
-            </FrameLayout>
+            </tn.forsa.app.design.ZelligeView>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:padding="@dimen/page_margin">
@@ -169,7 +211,7 @@
                                 android:textColor="@color/text_primary"/>
                         </LinearLayout>
 
-                        <Button android:id="@+id/btnOpenPassport" style="@style/Forsa.Button.Primary"
+                        <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnOpenPassport" style="@style/Forsa.Button.Primary"
                             android:layout_width="match_parent" android:layout_height="wrap_content"
                             android:layout_marginTop="14dp" android:text="@string/btn_open_passport"/>
                     </LinearLayout>
@@ -221,14 +263,14 @@
                 <!-- QUICK ACCESS -->
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="16dp" android:orientation="horizontal">
-                    <Button android:id="@+id/btnQuickPassport" style="@style/Forsa.Button.Ghost"
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnQuickPassport" style="@style/Forsa.Button.Ghost"
                         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:paddingStart="4dp" android:paddingEnd="4dp" android:text="@string/quick_passport" android:textSize="12sp"/>
-                    <Button android:id="@+id/btnQuickAdvisors" style="@style/Forsa.Button.Ghost"
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnQuickAdvisors" style="@style/Forsa.Button.Ghost"
                         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:layout_marginStart="8dp" android:paddingStart="4dp" android:paddingEnd="4dp"
                         android:text="@string/quick_advisors" android:textSize="12sp"/>
-                    <Button android:id="@+id/btnQuickPlan" style="@style/Forsa.Button.Ghost"
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnQuickPlan" style="@style/Forsa.Button.Ghost"
                         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:layout_marginStart="8dp" android:paddingStart="4dp" android:paddingEnd="4dp"
                         android:text="@string/quick_plan" android:textSize="12sp"/>

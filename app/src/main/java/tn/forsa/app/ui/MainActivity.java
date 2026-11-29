@@ -54,6 +54,16 @@ public class MainActivity extends AppCompatActivity {
         setupShortcuts();
         BottomNav.setup(this, BottomNav.HOME);
         refreshDashboard();
+
+        final View scrollHome = findViewById(R.id.scrollHome);
+        if (scrollHome instanceof android.widget.ScrollView) {
+            scrollHome.post(new Runnable() {
+                @Override
+                public void run() {
+                    ((android.widget.ScrollView) scrollHome).scrollTo(0, 0);
+                }
+            });
+        }
     }
 
     @Override

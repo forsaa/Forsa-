@@ -16,7 +16,7 @@
     <string name="home_welcome_subtitle">Win mechi ba3d el Licence ? Vérifie tes vraies chances selon les règles officielles, sans bluff.</string>
     <string name="home_passport_cta">Ouvrir mon Passeport</string>
     <string name="home_passport_ready_format">Passeport prêt • MSD : %.2f / 20</string>
-    <string name="home_passport_incomplete">Complète tes notes pour calculer ta MSD</string>
+    <string name="home_passport_incomplete">Passeport à compléter</string>
     <string name="home_stats_advisors">Conseillers</string>
     <string name="home_stats_departments">Pôles</string>
     <string name="home_stats_open_opps">Ouvertes</string>

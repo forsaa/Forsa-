@@ -6,18 +6,19 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.util.AttributeSet;
-import android.view.View;
+import android.widget.FrameLayout;
 
 import androidx.core.content.ContextCompat;
 
 import tn.forsa.app.R;
 
 /**
- * ZelligeView: a faint repeating geometric pattern (diamond + circle + inner diamond),
- * inspired by Tunisian zellige tiles. It is only a texture: put it behind a hero.
- * How it works: we build ONE tile as a Path, then onDraw() repeats it in two loops.
+ * Geometric Islamic star/diamond pattern (Zellige) rendered dynamically on canvas.
+ * Inherits from FrameLayout so it acts as a container that seamlessly draws
+ * the faint zellige pattern behind its children, sizing itself cleanly without
+ * any wrap_content / match_parent measurement bugs.
  */
-public class ZelligeView extends View {
+public class ZelligeView extends FrameLayout {
 
     private final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint accentPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -25,8 +26,23 @@ public class ZelligeView extends View {
     private final Path innerDiamond = new Path();
     private float cell;
 
+    public ZelligeView(Context context) {
+        super(context);
+        init(context, null);
+    }
+
     public ZelligeView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        init(context, attrs);
+    }
+
+    public ZelligeView(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        init(context, attrs);
+    }
+
+    private void init(Context context, AttributeSet attrs) {
+        setWillNotDraw(false);
         float density = getResources().getDisplayMetrics().density;
         cell = 48 * density;
         int line = ContextCompat.getColor(context, R.color.ink_pale);
@@ -74,8 +90,13 @@ public class ZelligeView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        for (float y = 0; y < getHeight(); y += cell) {
-            for (float x = 0; x < getWidth(); x += cell) {
+        super.onDraw(canvas);
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) return;
+
+        for (float y = 0; y < h; y += cell) {
+            for (float x = 0; x < w; x += cell) {
                 canvas.save();
                 canvas.translate(x, y);
                 canvas.drawPath(diamond, linePaint);
@@ -86,4 +107,3 @@ public class ZelligeView extends View {
         }
     }
 }
-

@@ -66,17 +66,23 @@
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
     </style>
-    <style name="Forsa.Button.Primary">
+    <style name="Forsa.Button.Primary" parent="Forsa.Button">
         <item name="android:background">@drawable/bg_btn_primary</item>
         <item name="android:textColor">@color/paper</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
     </style>
-    <style name="Forsa.Button.Indigo">
+    <style name="Forsa.Button.Indigo" parent="Forsa.Button">
         <item name="android:background">@drawable/bg_btn_indigo</item>
         <item name="android:textColor">@color/chaux</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
     </style>
-    <style name="Forsa.Button.Ghost">
+    <style name="Forsa.Button.Ghost" parent="Forsa.Button">
         <item name="android:background">@drawable/bg_btn_ghost</item>
         <item name="android:textColor">@color/ink</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
     </style>
 
     <!-- Legacy button/section styles for secondary screens -->
