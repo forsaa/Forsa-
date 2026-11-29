@@ -80,8 +80,9 @@ public class AnimationHelper {
 
     /**
      * Animates a ProgressBar smoothly from its current progress to targetProgress.
+     * Cancels any ongoing animator on the same view to prevent concurrent fight and jitter.
      */
-    public static void animateProgress(ProgressBar bar, int targetProgress) {
+    public static void animateProgress(final ProgressBar bar, int targetProgress) {
         if (bar == null) {
             return;
         }
@@ -90,9 +91,38 @@ public class AnimationHelper {
             bar.setProgress(clamped);
             return;
         }
+        Object running = bar.getTag(R.id.tag_progress_animator);
+        if (running instanceof ObjectAnimator) {
+            ((ObjectAnimator) running).cancel();
+        }
         ObjectAnimator anim = ObjectAnimator.ofInt(bar, "progress", bar.getProgress(), clamped);
-        anim.setDuration(380);
+        anim.setDuration(520);
         anim.setInterpolator(SNAPPY_EASE);
+        bar.setTag(R.id.tag_progress_animator, anim);
+        anim.start();
+    }
+
+    /**
+     * Smoothly animates a decimal MSD grade counter (e.g. 0.00 / 20 -> 13.56 / 20).
+     */
+    public static void animateDecimalScore(final TextView textView, double startVal, double endVal, final String suffix) {
+        if (textView == null) {
+            return;
+        }
+        if (isReducedMotionEnabled(textView.getContext())) {
+            textView.setText(String.format(java.util.Locale.US, "%.2f%s", endVal, suffix));
+            return;
+        }
+        ValueAnimator anim = ValueAnimator.ofFloat((float) startVal, (float) endVal);
+        anim.setDuration(520);
+        anim.setInterpolator(SNAPPY_EASE);
+        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator a) {
+                float val = (float) a.getAnimatedValue();
+                textView.setText(String.format(java.util.Locale.US, "%.2f%s", val, suffix));
+            }
+        });
         anim.start();
     }
 

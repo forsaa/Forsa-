@@ -47,6 +47,8 @@ public class PassportActivity extends AppCompatActivity {
     private ArchGaugeView archGaugeMsd;
     private ProgressBar pbMsdGauge;
     private Button btnFillDemoProfile;
+    private double currentDisplayedMsd = 0.0;
+    private boolean isBatchUpdating = false;
     private EditText etStudentName;
     private EditText etInstitution;
     private EditText etSpecialization;
@@ -85,6 +87,7 @@ public class PassportActivity extends AppCompatActivity {
         renderSkillChips();
         setupMsdLivePreview();
         setupButtons();
+        updateMsdPreview();
     }
 
     private void bindViews() {
@@ -290,25 +293,30 @@ public class PassportActivity extends AppCompatActivity {
     }
 
     private void updateMsdPreview() {
+        if (isBatchUpdating) {
+            return;
+        }
         Double bac = tryParseGrade(etBacAverage.getText().toString().trim());
         Double l1 = tryParseGrade(etL1Average.getText().toString().trim());
         Double l2 = tryParseGrade(etL2Average.getText().toString().trim());
 
         if (bac != null && l1 != null && l2 != null) {
             double msd = (0.5 * bac + l1 + l2) / 2.5;
-            tvPassportMsdPreview.setText(getString(R.string.passport_msd_value_format, msd));
+            AnimationHelper.animateDecimalScore(tvPassportMsdPreview, currentDisplayedMsd, msd, " / 20");
+            currentDisplayedMsd = msd;
             archGaugeMsd.setProgress((float) (msd / 20.0), true);
             AnimationHelper.animateProgress(pbMsdGauge, (int) Math.round(msd * 100.0));
             if (msd >= 12.5) {
                 tvPassportMsdThreshold.setText(R.string.passport_msd_ok);
-                tvPassportMsdThreshold.setTextColor(ContextCompat.getColor(this, R.color.color_eligible));
+                tvPassportMsdThreshold.setTextColor(ContextCompat.getColor(this, R.color.terracotta));
             } else {
                 tvPassportMsdThreshold.setText(getString(R.string.passport_msd_gap_format, 12.5 - msd));
-                tvPassportMsdThreshold.setTextColor(ContextCompat.getColor(this, R.color.color_potential));
+                tvPassportMsdThreshold.setTextColor(ContextCompat.getColor(this, R.color.saffron_ink));
             }
             tvPassportMsdThreshold.setVisibility(View.VISIBLE);
         } else {
             tvPassportMsdPreview.setText(R.string.passport_msd_missing);
+            currentDisplayedMsd = 0.0;
             archGaugeMsd.setProgress(0f, true);
             AnimationHelper.animateProgress(pbMsdGauge, 0);
             tvPassportMsdThreshold.setVisibility(View.GONE);
@@ -341,6 +349,7 @@ public class PassportActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 AnimationHelper.pulseTap(v);
+                isBatchUpdating = true;
                 etInstitution.setText("ISET Sfax");
                 etSpecialization.setText("MDW");
                 etExactDegree.setText("Technologies de l'Informatique (option MDW)");
@@ -351,6 +360,8 @@ public class PassportActivity extends AppCompatActivity {
                 etYearsRepeated.setText("0");
                 cbHadInterruption.setChecked(false);
                 cbHasDeployedProject.setChecked(true);
+                isBatchUpdating = false;
+                updateMsdPreview();
                 Toast.makeText(PassportActivity.this, R.string.passport_demo_loaded, Toast.LENGTH_SHORT).show();
             }
         });

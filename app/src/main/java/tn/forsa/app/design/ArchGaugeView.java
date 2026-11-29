@@ -6,9 +6,11 @@ import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.os.Build;
+import android.provider.Settings;
 import android.util.AttributeSet;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
 
 import androidx.core.content.ContextCompat;
 
@@ -23,6 +25,8 @@ import tn.forsa.app.R;
  */
 public class ArchGaugeView extends View {
 
+    private static final PathInterpolator EASING = new PathInterpolator(0.2f, 0f, 0f, 1f);
+
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint progressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pinPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -30,6 +34,8 @@ public class ArchGaugeView extends View {
     private float stroke;
     private float progress = 0f;   // value currently drawn
     private float pin = -1f;       // threshold position, -1 = none
+    private float pendingTarget = -1f;
+    private boolean pendingAnimate = false;
     private ValueAnimator animator;
 
     public ArchGaugeView(Context context, AttributeSet attrs) {
@@ -63,20 +69,31 @@ public class ArchGaugeView extends View {
     /** Sets the filled part (0..1). animate=true makes it grow smoothly. */
     public void setProgress(float target, boolean animate) {
         target = Math.max(0f, Math.min(1f, target));
-        if (animator != null) animator.cancel();
-        if (!animate) {
+        if (getWidth() == 0) {
+            pendingTarget = target;
+            pendingAnimate = animate;
+            return;
+        }
+        if (animator != null) {
+            animator.cancel();
+        }
+        if (!animate || isReducedMotionEnabled()) {
             progress = target;
             invalidate();
             return;
         }
         animator = ValueAnimator.ofFloat(progress, target);
-        animator.setDuration(700);
-        animator.setInterpolator(new DecelerateInterpolator());
+        animator.setDuration(520);
+        animator.setInterpolator(EASING);
         animator.addUpdateListener(a -> {
             progress = (float) a.getAnimatedValue();
             invalidate();
         });
         animator.start();
+    }
+
+    public float getProgress() {
+        return progress;
     }
 
     /** Position of the threshold marker (0..1), or -1 to hide it. */
@@ -94,16 +111,27 @@ public class ArchGaugeView extends View {
 
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
         float r = (w - stroke) / 2f;
         float cx = w / 2f;
         float cy = r + stroke / 2f;
         oval.set(cx - r, cy - r, cx + r, cy + r);
+
+        if (pendingTarget >= 0f) {
+            float target = pendingTarget;
+            boolean anim = pendingAnimate;
+            pendingTarget = -1f;
+            setProgress(target, anim);
+        }
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
         canvas.drawArc(oval, 180, 180, false, trackPaint);
-        if (progress > 0f) canvas.drawArc(oval, 180, 180 * progress, false, progressPaint);
+        if (progress > 0f) {
+            canvas.drawArc(oval, 180, 180 * progress, false, progressPaint);
+        }
 
         if (pin >= 0f) {
             double angle = Math.PI + Math.PI * pin;   // 180 degrees (left) to 360 degrees (right)
@@ -113,5 +141,22 @@ public class ArchGaugeView extends View {
                     cx + (float) Math.cos(angle) * outer, cy + (float) Math.sin(angle) * outer, pinPaint);
         }
     }
-}
 
+    private boolean isReducedMotionEnabled() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (!ValueAnimator.areAnimatorsEnabled()) {
+                return true;
+            }
+        }
+        try {
+            float scale = Settings.Global.getFloat(
+                    getContext().getContentResolver(),
+                    Settings.Global.ANIMATOR_DURATION_SCALE,
+                    1.0f
+            );
+            return scale == 0f;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+}
