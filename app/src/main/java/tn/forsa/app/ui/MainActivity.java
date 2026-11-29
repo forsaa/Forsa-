@@ -21,7 +21,19 @@ import tn.forsa.app.model.Student;
 import tn.forsa.app.util.AnimationHelper;
 
 /**
- * Role: Home dashboard of Forsa (فرصة) using the Indigo editorial design system.
+ * =========================================================================================
+ * CLASSE : MainActivity (Tableau de Bord Principal de l'Application Forsa)
+ * =========================================================================================
+ * Rôle dans l'application :
+ * 1. Affiche l'état d'avancement de l'étudiant (Score MSD calculé selon la formule officielle).
+ * 2. Compteurs dynamiques synchronisés avec DataStore (Nombre de conseillers, pôles, opportunités).
+ * 3. Barres de raccourcis et BottomNav pour naviguer vers :
+ *      - EmployeesActivity (Gestion des Conseillers / Employés - TP)
+ *      - OpportunitiesActivity (Catalogue des opportunités et simulation)
+ *      - PassportActivity (Saisie des notes et calcul du barème)
+ * 4. Cycle de vie : refreshDashboard() dans onResume() pour garantir la mise à jour des compteurs
+ *    lorsqu'un employé est ajouté/supprimé dans une autre activité.
+ * =========================================================================================
  */
 public class MainActivity extends AppCompatActivity {
 

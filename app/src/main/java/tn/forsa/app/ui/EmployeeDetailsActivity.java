@@ -23,9 +23,17 @@ import tn.forsa.app.model.Employee;
 import tn.forsa.app.util.AnimationHelper;
 
 /**
- * Role: Displays the complete profile of one guidance-office advisor with Edit and Delete actions.
- * PDF Requirement: EmployeeDetailsActivity showing full employee details plus Modifier and Supprimer
- * buttons (Supprimer uses AlertDialog confirmation).
+ * =========================================================================================
+ * CLASSE : EmployeeDetailsActivity (Affichage des Détails d'un Conseiller/Employé)
+ * =========================================================================================
+ * CONTEXTE EXAMEN / SOUTENANCE (Exercice 5 du sujet de TP "EmployeeManager") :
+ * -----------------------------------------------------------------------------------------
+ * Rôle : Affiche la fiche complète de l'employé sélectionné avec actions contextuelles :
+ *   1. Récupération de l'ID via Intent.getIntExtra() et chargement depuis DataStore.
+ *   2. Bouton "Modifier" qui lance EditEmployeeActivity avec retour de résultat (ActivityResultLauncher).
+ *   3. Bouton "Supprimer" qui affiche une boîte de dialogue de confirmation (AlertDialog.Builder).
+ *   4. Intent implicite pour Appel Téléphonique (Intent.ACTION_DIAL) et Email (Intent.ACTION_SENDTO).
+ * =========================================================================================
  */
 public class EmployeeDetailsActivity extends AppCompatActivity {
 
@@ -43,15 +51,16 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
     private int employeeId = -1;
     private Employee currentEmployee;
 
-    // Reloads details when returning from EditEmployeeActivity
+    // Launcher moderne pour recevoir le résultat après retour d'EditEmployeeActivity
+    // Remplace avantageusement l'ancien startActivityForResult() / onActivityResult()
     private final ActivityResultLauncher<Intent> editLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
                     new ActivityResultCallback<ActivityResult>() {
                         @Override
                         public void onActivityResult(ActivityResult result) {
                             if (result.getResultCode() == RESULT_OK) {
-                                loadEmployeeData();
-                                setResult(RESULT_OK);
+                                loadEmployeeData(); // Recharge les champs avec les nouvelles données
+                                setResult(RESULT_OK); // Signale à EmployeesActivity de rafraîchir sa ListView
                             }
                         }
                     });
@@ -127,6 +136,7 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
             }
         });
 
+        // Intent Implicite : Lancement de l'application Téléphone système
         tvDetailsPhone.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -144,6 +154,7 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
             }
         });
 
+        // Intent Implicite : Lancement de l'application de messagerie/email système
         tvDetailsEmail.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -162,6 +173,10 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Boîte de dialogue de confirmation (AlertDialog.Builder) exigée par le TP.
+     * Évite les suppressions accidentelles et déclenche le rafraîchissement de la liste.
+     */
     private void confirmDelete() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_delete_title)
@@ -169,14 +184,19 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.btn_delete, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
+                        // 1. Suppression dans le DataStore en mémoire
                         DataStore.deleteEmployeeById(currentEmployee.getId());
+
+                        // 2. Message utilisateur
                         Toast.makeText(EmployeeDetailsActivity.this,
                                 R.string.msg_employee_deleted, Toast.LENGTH_SHORT).show();
+
+                        // 3. Renvoi de RESULT_OK pour que EmployeesActivity recharge sa ListView
                         setResult(RESULT_OK);
                         finish();
                     }
                 })
-                .setNegativeButton(R.string.btn_cancel, null)
+                .setNegativeButton(R.string.btn_cancel, null) // Ferme la boîte sans action
                 .show();
     }
 }

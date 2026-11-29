@@ -3,10 +3,13 @@ package tn.forsa.app.model;
 import java.io.Serializable;
 
 /**
- * Role: Represents a guidance-office advisor ("Employee") in the Forsa application.
- * PDF Requirement: Employee.java model with private fields (id, nom, prenom, email,
- * telephone, poste, departement, dateRecrutement), constructor, getters, setters,
- * and Serializable implementation so objects can be passed through Intents.
+ * Modèle Métier : Représente un conseiller / employé dans l'application.
+ * 
+ * CORRESPONDANCE SUJET PDF (Exercice 1) :
+ * - Attributs privés : id, nom, prenom, email, telephone, poste, departement, dateRecrutement.
+ * - Constructeur par défaut et constructeur complet paramétré.
+ * - Getters et Setters pour chaque attribut.
+ * - Implémente Serializable pour permettre le passage d'objets complets dans les Intents.
  */
 public class Employee implements Serializable {
 

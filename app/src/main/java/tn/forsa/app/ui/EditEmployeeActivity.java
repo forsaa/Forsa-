@@ -22,11 +22,21 @@ import tn.forsa.app.data.DataStore;
 import tn.forsa.app.model.Employee;
 
 /**
- * Role: Form Activity pre-filled with an existing advisor's data for editing.
- * PDF Requirement: EditEmployeeActivity receives the employee ID via Intent extras,
- * pre-fills the form, validates updates, and returns RESULT_OK via setResult()
- * (using the modern ActivityResultLauncher contract on the caller side instead of the
- * deprecated startActivityForResult(), which gives the same result-returning flow cleanly).
+ * =========================================================================================
+ * CLASSE : EditEmployeeActivity (Activité de Modification d'un Conseiller/Employé)
+ * =========================================================================================
+ * CONTEXTE EXAMEN / SOUTENANCE (Exercice 4 du sujet de TP "EmployeeManager") :
+ * -----------------------------------------------------------------------------------------
+ * Rôle : Formulaire pré-rempli permettant la modification d'un employé existant.
+ * 
+ * Mécanismes clés abordés :
+ * 1. Réception de l'identifiant via Intent :
+ *      int employeeId = getIntent().getIntExtra(EmployeesActivity.EXTRA_EMPLOYEE_ID, -1);
+ * 2. Pré-remplissage des champs (EditText + Spinner) avec les données actuelles de l'objet.
+ * 3. Validation rigoureuse des saisies (format nom/prénom, Patterns.EMAIL_ADDRESS, regex téléphone).
+ * 4. Mise à jour dans le DataStore en mémoire.
+ * 5. Renvoi du résultat au parent via setResult(RESULT_OK) et finish().
+ * =========================================================================================
  */
 public class EditEmployeeActivity extends AppCompatActivity {
 
@@ -48,6 +58,7 @@ public class EditEmployeeActivity extends AppCompatActivity {
 
         DataStore.initIfNeeded();
 
+        // Récupération de l'ID passé en extra par EmployeesActivity ou EmployeeDetailsActivity
         int employeeId = getIntent().getIntExtra(EmployeesActivity.EXTRA_EMPLOYEE_ID, -1);
         currentEmployee = DataStore.findEmployeeById(employeeId);
         if (currentEmployee == null) {
@@ -58,8 +69,8 @@ public class EditEmployeeActivity extends AppCompatActivity {
 
         bindViews();
         setupSpinner();
-        prefillForm();
-        setupDatePicker();
+        prefillForm();      // Remplissage automatique des champs avec les valeurs existantes
+        setupDatePicker();  // Sélecteur visuel de date
         setupButtons();
     }
 
@@ -84,6 +95,9 @@ public class EditEmployeeActivity extends AppCompatActivity {
         spDepartment.setAdapter(spinnerAdapter);
     }
 
+    /**
+     * Pré-remplit les champs de saisie avec les informations de l'employé sélectionné.
+     */
     private void prefillForm() {
         etFullName.setText(currentEmployee.getNomComplet());
         etEmail.setText(currentEmployee.getEmail());
@@ -91,7 +105,7 @@ public class EditEmployeeActivity extends AppCompatActivity {
         etRole.setText(currentEmployee.getPoste());
         etHireDate.setText(currentEmployee.getDateRecrutement());
 
-        // Select the matching department in the Spinner using a plain loop
+        // Sélectionne le département correspondant dans le Spinner
         for (int i = 0; i < DataStore.DEPARTMENTS.length; i++) {
             if (DataStore.DEPARTMENTS[i].equals(currentEmployee.getDepartement())) {
                 spDepartment.setSelection(i);
@@ -143,6 +157,10 @@ public class EditEmployeeActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Valide les données saisies, met à jour l'employé dans le DataStore,
+     * et transmet le code RESULT_OK à l'activité appelante.
+     */
     private void saveChanges() {
         String fullName = etFullName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
@@ -151,6 +169,7 @@ public class EditEmployeeActivity extends AppCompatActivity {
         String department = spDepartment.getSelectedItem().toString();
         String hireDate = etHireDate.getText().toString().trim();
 
+        // 1. Validation Nom et Prénom
         String[] parts = fullName.split("\\s+", 2);
         if (parts.length < 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
             etFullName.setError(getString(R.string.err_full_name_required));
@@ -158,12 +177,14 @@ public class EditEmployeeActivity extends AppCompatActivity {
             return;
         }
 
+        // 2. Validation de l'adresse email
         if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError(getString(R.string.err_email_invalid));
             etEmail.requestFocus();
             return;
         }
 
+        // 3. Validation du téléphone (minimum 8 chiffres tunisiens)
         String digitsOnly = phone.replaceAll("[^0-9]", "");
         if (digitsOnly.length() < 8) {
             etPhone.setError(getString(R.string.err_phone_invalid));
@@ -171,18 +192,21 @@ public class EditEmployeeActivity extends AppCompatActivity {
             return;
         }
 
+        // 4. Validation du poste
         if (role.isEmpty()) {
             etRole.setError(getString(R.string.err_role_required));
             etRole.requestFocus();
             return;
         }
 
+        // 5. Validation de la date
         if (hireDate.isEmpty()) {
             etHireDate.setError(getString(R.string.err_date_required));
             Toast.makeText(this, R.string.err_date_required, Toast.LENGTH_SHORT).show();
             return;
         }
 
+        // 6. Application des modifications sur l'objet Employee
         currentEmployee.setPrenom(parts[0]);
         currentEmployee.setNom(parts[1]);
         currentEmployee.setEmail(email);
@@ -191,8 +215,10 @@ public class EditEmployeeActivity extends AppCompatActivity {
         currentEmployee.setDepartement(department);
         currentEmployee.setDateRecrutement(hireDate);
 
+        // 7. Enregistrement dans le DataStore
         DataStore.updateEmployee(currentEmployee);
 
+        // 8. Notification et retour avec code RESULT_OK
         Toast.makeText(this, R.string.msg_employee_updated, Toast.LENGTH_SHORT).show();
         Intent resultIntent = new Intent();
         resultIntent.putExtra(EmployeesActivity.EXTRA_EMPLOYEE_ID, currentEmployee.getId());

@@ -202,7 +202,9 @@ public class EmployeesActivity extends AppCompatActivity {
     }
 
     /**
-     * Filters DataStore.employees using plain loops and refreshes the ListView.
+     * CORRESPONDANCE SUJET PDF (Exercice 3 & 5) :
+     * Filtrage dynamique des employés par département et recherche textuelle.
+     * Utilise une boucle simple sur l'ArrayList en mémoire puis met à jour la vue avec notifyDataSetChanged().
      */
     private void applyFilters() {
         filteredEmployees.clear();
@@ -210,11 +212,11 @@ public class EmployeesActivity extends AppCompatActivity {
         for (int i = 0; i < DataStore.employees.size(); i++) {
             Employee emp = DataStore.employees.get(i);
 
-            // Check department filter
+            // Filtre 1 : Département sélectionné (via chips horizontaux)
             boolean matchesDept = FILTER_ALL.equals(selectedDepartment)
                     || selectedDepartment.equals(emp.getDepartement());
 
-            // Check search text filter
+            // Filtre 2 : Recherche textuelle (nom, prénom, poste, email, département)
             boolean matchesSearch = true;
             if (!currentSearchQuery.isEmpty()) {
                 String fullName = emp.getNomComplet().toLowerCase(Locale.ROOT);
@@ -233,7 +235,7 @@ public class EmployeesActivity extends AppCompatActivity {
             }
         }
 
-        // Notify the BaseAdapter that underlying data changed
+        // NOTIFICATION DE L'ADAPTER : Obligatoire pour actualiser l'affichage de la ListView
         adapter.notifyDataSetChanged();
 
         tvEmployeesCount.setText(getString(R.string.employees_count_format, filteredEmployees.size()));
@@ -247,7 +249,9 @@ public class EmployeesActivity extends AppCompatActivity {
     }
 
     /**
-     * Shows an AlertDialog confirmation before deleting an advisor.
+     * CORRESPONDANCE SUJET PDF (Exercice 5) :
+     * Affiche une boîte de dialogue de confirmation (AlertDialog.Builder)
+     * avant de supprimer définitivement un employé de la liste.
      */
     private void confirmDeleteEmployee(final Employee employee) {
         new AlertDialog.Builder(this)
@@ -256,8 +260,11 @@ public class EmployeesActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.btn_delete, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
+                        // 1. Suppression dans la liste source en mémoire
                         DataStore.deleteEmployeeById(employee.getId());
+                        // 2. Ré-application du filtre et appel à adapter.notifyDataSetChanged()
                         applyFilters();
+                        // 3. Message de confirmation pour l'utilisateur
                         Toast.makeText(EmployeesActivity.this,
                                 R.string.msg_employee_deleted, Toast.LENGTH_SHORT).show();
                     }

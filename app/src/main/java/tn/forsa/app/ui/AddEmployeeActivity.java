@@ -112,6 +112,11 @@ public class AddEmployeeActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * CORRESPONDANCE SUJET PDF (Exercice 4) :
+     * Validation rigoureuse des champs du formulaire, création de l'objet Employee,
+     * ajout dans la liste ArrayList de DataStore, et notification par setResult(RESULT_OK).
+     */
     private void saveNewEmployee() {
         String fullName = etFullName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
@@ -120,7 +125,7 @@ public class AddEmployeeActivity extends AppCompatActivity {
         String department = spDepartment.getSelectedItem().toString();
         String hireDate = etHireDate.getText().toString().trim();
 
-        // Split full name into prenom (first word) and nom (remaining words)
+        // 1. Validation du nom complet (nom + prénom obligatoires)
         String[] parts = fullName.split("\\s+", 2);
         if (parts.length < 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
             etFullName.setError(getString(R.string.err_full_name_required));
@@ -130,12 +135,14 @@ public class AddEmployeeActivity extends AppCompatActivity {
         String prenom = parts[0];
         String nom = parts[1];
 
+        // 2. Validation du format email via android.util.Patterns
         if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etEmail.setError(getString(R.string.err_email_invalid));
             etEmail.requestFocus();
             return;
         }
 
+        // 3. Validation du téléphone (minimum 8 chiffres)
         String digitsOnly = phone.replaceAll("[^0-9]", "");
         if (digitsOnly.length() < 8) {
             etPhone.setError(getString(R.string.err_phone_invalid));
@@ -143,18 +150,21 @@ public class AddEmployeeActivity extends AppCompatActivity {
             return;
         }
 
+        // 4. Validation du poste
         if (role.isEmpty()) {
             etRole.setError(getString(R.string.err_role_required));
             etRole.requestFocus();
             return;
         }
 
+        // 5. Validation de la date de recrutement
         if (hireDate.isEmpty()) {
             etHireDate.setError(getString(R.string.err_date_required));
             Toast.makeText(this, R.string.err_date_required, Toast.LENGTH_SHORT).show();
             return;
         }
 
+        // 6. Instanciation du modèle Employee avec id auto-incrémenté
         Employee newEmployee = new Employee(
                 DataStore.getNextEmployeeId(),
                 nom,
@@ -166,8 +176,11 @@ public class AddEmployeeActivity extends AppCompatActivity {
                 hireDate
         );
 
+        // 7. Sauvegarde dans la collection ArrayList en mémoire
         DataStore.employees.add(newEmployee);
         Toast.makeText(this, R.string.msg_employee_added, Toast.LENGTH_SHORT).show();
+
+        // 8. Transmission du résultat de succès à l'activité appelante
         setResult(RESULT_OK);
         finish();
     }

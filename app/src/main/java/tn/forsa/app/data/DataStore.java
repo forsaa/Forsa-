@@ -9,8 +9,27 @@ import tn.forsa.app.model.Opportunity;
 import tn.forsa.app.model.Student;
 
 /**
- * Role: Static in-memory data store holding all lists while the app is running.
- * PDF Requirement: Data stored ONLY in static ArrayLists (no SQLite, Room, or Firebase).
+ * =========================================================================================
+ * CLASSE : DataStore (Gestionnaire de Données en Mémoire - CRUD)
+ * =========================================================================================
+ * CONTEXTE EXAMEN / SOUTENANCE (Consigne explicite du TP) :
+ * -----------------------------------------------------------------------------------------
+ * "Remarque : Pour ce TP, les données peuvent être stockées dans une liste statique
+ *  (ArrayList en mémoire). La persistance (SQLite/Room) n'est pas demandée."
+ * 
+ * Cette classe centralise :
+ * 1. La liste statique des employés : public static final ArrayList<Employee> employees
+ * 2. Les opérations CRUD standard :
+ *      - Create : addInitialEmployee() / getNextEmployeeId()
+ *      - Read   : findEmployeeById()
+ *      - Update : updateEmployee()
+ *      - Delete : deleteEmployeeById()
+ * 3. L'initialisation des 4 employés imposés par l'énoncé du TP :
+ *      - Ben Ali Ahmed
+ *      - Trabelsi Sarra
+ *      - Gharbi Youssef
+ *      - Khalfalah Meriem
+ * =========================================================================================
  */
 public class DataStore {
 
