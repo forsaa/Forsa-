@@ -111,11 +111,11 @@
     <string name="passport_msd_gap_format">Il manque %.2f pt pour le seuil 12.50 (Bourse 50/26).</string>
     <string name="passport_section_identity">Parcours universitaire</string>
     <string name="passport_label_name">Nom et prénom</string>
-    <string name="passport_hint_name">Ex : Firas Ben Salah</string>
+    <string name="passport_hint_name">Ex : Youssef Dridi</string>
     <string name="passport_label_institution">Établissement</string>
-    <string name="passport_hint_institution">Ex : ISET Sfax</string>
+    <string name="passport_hint_institution">Ex : ISG Tunis</string>
     <string name="passport_label_specialization">Spécialité / Filière</string>
-    <string name="passport_hint_specialization">Ex : MDW</string>
+    <string name="passport_hint_specialization">Ex : Informatique de Gestion</string>
     <string name="passport_label_exact_degree">Intitulé exact du diplôme</string>
     <string name="passport_hint_exact_degree">Ex : Technologies de l\'Informatique (option MDW)</string>
     <string name="passport_section_grades">Notes &amp; conditions administratives</string>

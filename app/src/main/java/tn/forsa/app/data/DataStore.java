@@ -73,10 +73,10 @@ public class DataStore {
      */
     private static void seedDefaultStudent() {
         currentStudent = new Student();
-        currentStudent.setName("Firas");
-        currentStudent.setInstitution("ISET [Campus à compléter]");
-        currentStudent.setSpecialization("MDW");
-        currentStudent.setExactDegreeTitle("");
+        currentStudent.setName("Youssef");
+        currentStudent.setInstitution("ISG Tunis");
+        currentStudent.setSpecialization("Informatique de Gestion");
+        currentStudent.setExactDegreeTitle("Licence en Informatique de Gestion (LIG)");
         currentStudent.setBacAverage(Student.UNSET_GRADE);
         currentStudent.setL1Average(Student.UNSET_GRADE);
         currentStudent.setL2Average(Student.UNSET_GRADE);
