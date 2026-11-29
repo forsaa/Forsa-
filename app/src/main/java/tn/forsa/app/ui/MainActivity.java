@@ -3,45 +3,43 @@ package tn.forsa.app.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.Button;
-import android.widget.GridView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.ArrayList;
+import java.util.Locale;
 
 import tn.forsa.app.R;
-import tn.forsa.app.adapter.PathwayAdapter;
 import tn.forsa.app.data.DataStore;
-import tn.forsa.app.model.PathwayItem;
+import tn.forsa.app.design.BottomNav;
+import tn.forsa.app.design.OctagonAvatarView;
+import tn.forsa.app.design.StatusStyle;
+import tn.forsa.app.model.Opportunity;
+import tn.forsa.app.model.Student;
 import tn.forsa.app.util.AnimationHelper;
-import tn.forsa.app.util.BottomNavHelper;
 
 /**
- * Role: Home dashboard of Forsa (فرصة).
- * PDF Requirement: MainActivity displaying the "Marhbe bik" welcome card, live counters
- * (total advisors, number of departments, open opportunities), a GridView with the 4 pathways,
- * quick shortcuts, and the honesty commitments card.
+ * Role: Home dashboard of Forsa (فرصة) using the Indigo editorial design system.
  */
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_CATEGORY_FILTER = "extra_category_filter";
 
-    private TextView tvWelcomeTitle;
-    private TextView tvCountEmployees;
+    private OctagonAvatarView avatarProfile;
+    private TextView tvWelcome;
+    private TextView tvPassportBadge;
+    private TextView tvPassportStamp;
+    private TextView tvMsdCurrent;
+    private TextView tvMsdHint;
+    private TextView tvCountAdvisors;
     private TextView tvCountDepartments;
-    private TextView tvCountOpenOpportunities;
-    private TextView tvHomePassportStatus;
-    private GridView gvPathways;
-    private Button btnOpenPassportHero;
-    private Button btnShortcutPassport;
-    private Button btnShortcutAdvisors;
-    private Button btnShortcutPlan;
-
-    private final ArrayList<PathwayItem> pathways = new ArrayList<>();
+    private TextView tvCountOpen;
+    private Button btnOpenPassport;
+    private Button btnQuickPassport;
+    private Button btnQuickAdvisors;
+    private Button btnQuickPlan;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,112 +49,104 @@ public class MainActivity extends AppCompatActivity {
         DataStore.initIfNeeded();
 
         bindViews();
-        setupPathwaysGrid();
+        setupPathways();
         setupShortcuts();
-        BottomNavHelper.setup(this, BottomNavHelper.TAB_HOME);
-        runEntranceAnimations();
-        refreshCounters(true);
+        BottomNav.setup(this, BottomNav.HOME);
+        refreshDashboard();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        refreshCounters(false);
-    }
-
-    private void runEntranceAnimations() {
-        View hero = findViewById(R.id.cardHeroBanner);
-        View stats = findViewById(R.id.layoutStatsRow);
-        View honesty = findViewById(R.id.cardHonestyRules);
-        AnimationHelper.staggerFadeSlideUp(hero, stats, honesty);
+        refreshDashboard();
     }
 
     private void bindViews() {
-        tvWelcomeTitle = findViewById(R.id.tvWelcomeTitle);
-        tvCountEmployees = findViewById(R.id.tvCountEmployees);
+        avatarProfile = findViewById(R.id.avatarProfile);
+        tvWelcome = findViewById(R.id.tvWelcome);
+        tvPassportBadge = findViewById(R.id.tvPassportBadge);
+        tvPassportStamp = findViewById(R.id.tvPassportStamp);
+        tvMsdCurrent = findViewById(R.id.tvMsdCurrent);
+        tvMsdHint = findViewById(R.id.tvMsdHint);
+        tvCountAdvisors = findViewById(R.id.tvCountAdvisors);
         tvCountDepartments = findViewById(R.id.tvCountDepartments);
-        tvCountOpenOpportunities = findViewById(R.id.tvCountOpenOpportunities);
-        tvHomePassportStatus = findViewById(R.id.tvHomePassportStatus);
-        gvPathways = findViewById(R.id.gvPathways);
-        btnOpenPassportHero = findViewById(R.id.btnOpenPassportHero);
-        btnShortcutPassport = findViewById(R.id.btnShortcutPassport);
-        btnShortcutAdvisors = findViewById(R.id.btnShortcutAdvisors);
-        btnShortcutPlan = findViewById(R.id.btnShortcutPlan);
-        AnimationHelper.attachTouchScale(btnOpenPassportHero, btnShortcutPassport, btnShortcutAdvisors, btnShortcutPlan);
+        tvCountOpen = findViewById(R.id.tvCountOpen);
+        btnOpenPassport = findViewById(R.id.btnOpenPassport);
+        btnQuickPassport = findViewById(R.id.btnQuickPassport);
+        btnQuickAdvisors = findViewById(R.id.btnQuickAdvisors);
+        btnQuickPlan = findViewById(R.id.btnQuickPlan);
+
+        AnimationHelper.attachTouchScale(btnOpenPassport, btnQuickPassport, btnQuickAdvisors, btnQuickPlan);
     }
 
-    private void refreshCounters(boolean animate) {
+    private void refreshDashboard() {
         int empCount = DataStore.employees.size();
         int deptCount = DataStore.DEPARTMENTS.length;
         int oppCount = DataStore.getOpenOpportunitiesCount();
 
-        if (animate) {
-            AnimationHelper.animateCount(tvCountEmployees, empCount);
-            AnimationHelper.animateCount(tvCountDepartments, deptCount);
-            AnimationHelper.animateCount(tvCountOpenOpportunities, oppCount);
+        tvCountAdvisors.setText(String.format(Locale.US, "%02d", empCount));
+        tvCountDepartments.setText(String.format(Locale.US, "%02d", deptCount));
+        tvCountOpen.setText(String.format(Locale.US, "%02d", oppCount));
+
+        Student student = DataStore.currentStudent;
+        String name = (student != null && student.getName() != null) ? student.getName().trim() : "";
+        if (!name.isEmpty()) {
+            tvWelcome.setText(getString(R.string.hero_welcome, name));
+            avatarProfile.setInitials(OctagonAvatarView.initialsOf(name));
         } else {
-            tvCountEmployees.setText(String.valueOf(empCount));
-            tvCountDepartments.setText(String.valueOf(deptCount));
-            tvCountOpenOpportunities.setText(String.valueOf(oppCount));
+            tvWelcome.setText(R.string.home_welcome);
+            avatarProfile.setInitials("FS");
         }
 
-        if (DataStore.currentStudent != null && DataStore.currentStudent.getName() != null
-                && !DataStore.currentStudent.getName().trim().isEmpty()) {
-            tvWelcomeTitle.setText(getString(
-                    R.string.home_welcome_format,
-                    DataStore.currentStudent.getName().trim()
-            ));
-        } else {
-            tvWelcomeTitle.setText(R.string.home_welcome);
-        }
+        if (student != null && student.getMsd() >= 0 && student.getAgeOnSept2027() > 0) {
+            double msd = student.getMsd();
+            tvPassportBadge.setText(getString(R.string.home_passport_ready_format, msd));
+            tvMsdCurrent.setText(getString(R.string.passport_msd_value_format, msd));
 
-        if (DataStore.currentStudent != null && DataStore.currentStudent.getMsd() >= 0
-                && DataStore.currentStudent.getAgeOnSept2027() > 0) {
-            tvHomePassportStatus.setText(getString(
-                    R.string.home_passport_ready_format,
-                    DataStore.currentStudent.getMsd()
-            ));
+            if (msd >= 12.5) {
+                StatusStyle.apply(tvPassportStamp, "ELIGIBLE");
+                tvMsdHint.setText(R.string.passport_msd_ok);
+            } else {
+                StatusStyle.apply(tvPassportStamp, "POTENTIALLY_ELIGIBLE");
+                tvMsdHint.setText(getString(R.string.passport_msd_gap_format, 12.5 - msd));
+            }
         } else {
-            tvHomePassportStatus.setText(R.string.home_passport_incomplete);
+            tvPassportBadge.setText(R.string.home_passport_incomplete);
+            tvMsdCurrent.setText(R.string.msd_not_computed);
+            tvMsdHint.setText(R.string.msd_hint);
+            StatusStyle.apply(tvPassportStamp, "INSUFFICIENT_INFO");
         }
     }
 
-    private void setupPathwaysGrid() {
-        pathways.clear();
-        pathways.add(new PathwayItem(
+    private void setupPathways() {
+        bindPathway(R.id.rowMaster, "01",
                 getString(R.string.pathway_master_title),
                 getString(R.string.pathway_master_sub),
-                "MASTER_TN",
-                R.color.color_primary
-        ));
-        pathways.add(new PathwayItem(
+                Opportunity.CAT_MASTER_TN);
+        bindPathway(R.id.rowAbroad, "02",
                 getString(R.string.pathway_abroad_title),
                 getString(R.string.pathway_abroad_sub),
-                "SCHOLARSHIP_ABROAD",
-                R.color.color_potential
-        ));
-        pathways.add(new PathwayItem(
+                Opportunity.CAT_SCHOLARSHIP_ABROAD);
+        bindPathway(R.id.rowJob, "03",
                 getString(R.string.pathway_job_title),
                 getString(R.string.pathway_job_sub),
-                "JOB",
-                R.color.color_eligible
-        ));
-        pathways.add(new PathwayItem(
+                Opportunity.CAT_JOB);
+        bindPathway(R.id.rowFreelance, "04",
                 getString(R.string.pathway_freelance_title),
                 getString(R.string.pathway_freelance_sub),
-                "FREELANCE",
-                R.color.color_accent_red
-        ));
+                Opportunity.CAT_FREELANCE);
+    }
 
-        PathwayAdapter adapter = new PathwayAdapter(this, pathways);
-        gvPathways.setAdapter(adapter);
-
-        gvPathways.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+    private void bindPathway(int rowId, String number, String title, String sub, final String categoryKey) {
+        View row = findViewById(rowId);
+        ((TextView) row.findViewById(R.id.tvPathNumber)).setText(number);
+        ((TextView) row.findViewById(R.id.tvPathTitle)).setText(title);
+        ((TextView) row.findViewById(R.id.tvPathSub)).setText(sub);
+        row.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                AnimationHelper.pulseTap(view);
-                PathwayItem selected = pathways.get(position);
-                openActivityWithOptionalCategory("tn.forsa.app.ui.OpportunitiesActivity", selected.getCategoryKey());
+            public void onClick(View v) {
+                AnimationHelper.pulseTap(v);
+                openActivityWithOptionalCategory("tn.forsa.app.ui.OpportunitiesActivity", categoryKey);
             }
         });
     }
@@ -170,10 +160,11 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
-        btnOpenPassportHero.setOnClickListener(openPassport);
-        btnShortcutPassport.setOnClickListener(openPassport);
+        btnOpenPassport.setOnClickListener(openPassport);
+        btnQuickPassport.setOnClickListener(openPassport);
+        avatarProfile.setOnClickListener(openPassport);
 
-        btnShortcutAdvisors.setOnClickListener(new View.OnClickListener() {
+        btnQuickAdvisors.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 AnimationHelper.pulseTap(v);
@@ -182,7 +173,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        btnShortcutPlan.setOnClickListener(new View.OnClickListener() {
+        btnQuickPlan.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 AnimationHelper.pulseTap(v);
@@ -191,9 +182,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    /**
-     * Safely launches future-phase screens when present, or shows a friendly Toast in early phases.
-     */
     private void openActivityWithOptionalCategory(String className, String categoryKey) {
         try {
             Class<?> targetClass = Class.forName(className);

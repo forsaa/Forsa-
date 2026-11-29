@@ -23,6 +23,7 @@ import java.util.Locale;
 
 import tn.forsa.app.R;
 import tn.forsa.app.data.DataStore;
+import tn.forsa.app.design.ArchGaugeView;
 import tn.forsa.app.model.Student;
 import tn.forsa.app.util.AnimationHelper;
 
@@ -43,6 +44,7 @@ public class PassportActivity extends AppCompatActivity {
     private ImageButton btnBackPassport;
     private TextView tvPassportMsdPreview;
     private TextView tvPassportMsdThreshold;
+    private ArchGaugeView archGaugeMsd;
     private ProgressBar pbMsdGauge;
     private Button btnFillDemoProfile;
     private EditText etStudentName;
@@ -89,6 +91,8 @@ public class PassportActivity extends AppCompatActivity {
         btnBackPassport = findViewById(R.id.btnBackPassport);
         tvPassportMsdPreview = findViewById(R.id.tvPassportMsdPreview);
         tvPassportMsdThreshold = findViewById(R.id.tvPassportMsdThreshold);
+        archGaugeMsd = findViewById(R.id.archGaugeMsd);
+        archGaugeMsd.setPin(12.5f / 20f);
         pbMsdGauge = findViewById(R.id.pbMsdGauge);
         btnFillDemoProfile = findViewById(R.id.btnFillDemoProfile);
         etStudentName = findViewById(R.id.etStudentName);
@@ -293,6 +297,7 @@ public class PassportActivity extends AppCompatActivity {
         if (bac != null && l1 != null && l2 != null) {
             double msd = (0.5 * bac + l1 + l2) / 2.5;
             tvPassportMsdPreview.setText(getString(R.string.passport_msd_value_format, msd));
+            archGaugeMsd.setProgress((float) (msd / 20.0), true);
             AnimationHelper.animateProgress(pbMsdGauge, (int) Math.round(msd * 100.0));
             if (msd >= 12.5) {
                 tvPassportMsdThreshold.setText(R.string.passport_msd_ok);
@@ -304,6 +309,7 @@ public class PassportActivity extends AppCompatActivity {
             tvPassportMsdThreshold.setVisibility(View.VISIBLE);
         } else {
             tvPassportMsdPreview.setText(R.string.passport_msd_missing);
+            archGaugeMsd.setProgress(0f, true);
             AnimationHelper.animateProgress(pbMsdGauge, 0);
             tvPassportMsdThreshold.setVisibility(View.GONE);
         }

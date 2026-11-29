@@ -11,14 +11,14 @@ import java.util.ArrayList;
 
 import tn.forsa.app.R;
 import tn.forsa.app.data.DataStore;
+import tn.forsa.app.design.StatusStyle;
 import tn.forsa.app.engine.EligibilityEngine;
 import tn.forsa.app.model.EligibilityResult;
 import tn.forsa.app.model.Opportunity;
-import tn.forsa.app.util.EligibilityUiHelper;
 
 /**
  * Role: Connects the filtered list of opportunities to the ListView in OpportunitiesActivity.
- * Uses BaseAdapter + ViewHolder with LayoutInflater called only when convertView == null.
+ * Uses BaseAdapter + ViewHolder with the Indigo ticket-card layout.
  */
 public class OpportunityAdapter extends BaseAdapter {
 
@@ -51,12 +51,14 @@ public class OpportunityAdapter extends BaseAdapter {
         if (convertView == null) {
             convertView = LayoutInflater.from(context).inflate(R.layout.item_opportunity, parent, false);
             holder = new ViewHolder();
-            holder.tvStatusBadge = convertView.findViewById(R.id.tvOppStatusBadge);
-            holder.tvDeadlineBadge = convertView.findViewById(R.id.tvOppDeadlineBadge);
-            holder.tvTitle = convertView.findViewById(R.id.tvOppTitle);
-            holder.tvInstitution = convertView.findViewById(R.id.tvOppInstitution);
-            holder.tvCategory = convertView.findViewById(R.id.tvOppCategory);
-            holder.tvCompatibility = convertView.findViewById(R.id.tvOppCompatibility);
+            holder.tvOppCategory = convertView.findViewById(R.id.tvOppCategory);
+            holder.tvOppTitle = convertView.findViewById(R.id.tvOppTitle);
+            holder.tvOppInstitution = convertView.findViewById(R.id.tvOppInstitution);
+            holder.tvOppStamp = convertView.findViewById(R.id.tvOppStamp);
+            holder.viewPerforation = convertView.findViewById(R.id.viewPerforation);
+            holder.tvOppReason = convertView.findViewById(R.id.tvOppReason);
+            holder.tvOppCompat = convertView.findViewById(R.id.tvOppCompat);
+            holder.tvOppDeadline = convertView.findViewById(R.id.tvOppDeadline);
             convertView.setTag(holder);
         } else {
             holder = (ViewHolder) convertView.getTag();
@@ -65,25 +67,40 @@ public class OpportunityAdapter extends BaseAdapter {
         Opportunity opportunity = displayedOpportunities.get(position);
         EligibilityResult result = EligibilityEngine.evaluate(DataStore.currentStudent, opportunity);
 
-        holder.tvTitle.setText(opportunity.getTitle());
-        holder.tvInstitution.setText(opportunity.getInstitution());
-        holder.tvCategory.setText(opportunity.getCategoryLabel());
-        holder.tvCompatibility.setText(
-                context.getString(R.string.opp_compatibility_label, result.getCompatibilityPercent())
-        );
+        holder.tvOppCategory.setText(opportunity.getCategoryLabel());
+        holder.tvOppTitle.setText(opportunity.getTitle());
+        holder.tvOppInstitution.setText(opportunity.getInstitution());
+        StatusStyle.apply(holder.tvOppStamp, result.getStatus().name());
+        holder.viewPerforation.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
 
-        EligibilityUiHelper.applyStatusBadge(context, holder.tvStatusBadge, result.getStatus());
-        EligibilityUiHelper.applyDeadlineBadge(context, holder.tvDeadlineBadge, opportunity);
+        if (result.getReasons() != null && !result.getReasons().isEmpty()) {
+            holder.tvOppReason.setText(result.getReasons().get(0));
+        } else {
+            holder.tvOppReason.setText(opportunity.getNotes());
+        }
+
+        holder.tvOppCompat.setText(result.getCompatibilityPercent() + " %");
+
+        long daysLeft = EligibilityEngine.getDaysLeft(opportunity.getDeadline());
+        if (daysLeft == Long.MAX_VALUE) {
+            holder.tvOppDeadline.setText(R.string.deadline_continuous);
+        } else if (daysLeft < 0) {
+            holder.tvOppDeadline.setText(R.string.deadline_closed);
+        } else {
+            holder.tvOppDeadline.setText("J-" + daysLeft);
+        }
 
         return convertView;
     }
 
     static class ViewHolder {
-        TextView tvStatusBadge;
-        TextView tvDeadlineBadge;
-        TextView tvTitle;
-        TextView tvInstitution;
-        TextView tvCategory;
-        TextView tvCompatibility;
+        TextView tvOppCategory;
+        TextView tvOppTitle;
+        TextView tvOppInstitution;
+        TextView tvOppStamp;
+        View viewPerforation;
+        TextView tvOppReason;
+        TextView tvOppCompat;
+        TextView tvOppDeadline;
     }
 }

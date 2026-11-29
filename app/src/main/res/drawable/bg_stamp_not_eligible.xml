@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#1AB84A2B"/>
+    <stroke android:width="2dp" android:color="@color/status_not_eligible"/>
+    <corners android:radius="2dp"/>
+</shape>

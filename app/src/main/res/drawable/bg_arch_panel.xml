@@ -1,0 +1,6 @@
+<!-- Arch-shaped panel: big radius on top, small at the bottom (the Sidi Bou Said door silhouette) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/ink_soft"/>
+    <corners android:topLeftRadius="36dp" android:topRightRadius="36dp"
+        android:bottomLeftRadius="4dp" android:bottomRightRadius="4dp"/>
+</shape>

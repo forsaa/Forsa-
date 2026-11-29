@@ -50,6 +50,7 @@ public class PathwayAdapter extends BaseAdapter {
             convertView = LayoutInflater.from(context).inflate(R.layout.item_pathway_card, parent, false);
             holder = new ViewHolder();
             holder.viewAccent = convertView.findViewById(R.id.viewPathwayAccent);
+            holder.tvIcon = convertView.findViewById(R.id.tvPathwayIcon);
             holder.tvTitle = convertView.findViewById(R.id.tvPathwayTitle);
             holder.tvSubtitle = convertView.findViewById(R.id.tvPathwaySubtitle);
             convertView.setTag(holder);
@@ -59,14 +60,29 @@ public class PathwayAdapter extends BaseAdapter {
 
         PathwayItem item = pathways.get(position);
         holder.viewAccent.setBackgroundColor(ContextCompat.getColor(context, item.getAccentColorRes()));
+        holder.tvIcon.setText(getIconForCategory(item.getCategoryKey()));
         holder.tvTitle.setText(item.getTitle());
         holder.tvSubtitle.setText(item.getSubtitle());
 
         return convertView;
     }
 
+    private String getIconForCategory(String categoryKey) {
+        if ("MASTER_TN".equals(categoryKey)) {
+            return "\uD83C\uDF93";
+        } else if ("SCHOLARSHIP_ABROAD".equals(categoryKey)) {
+            return "\u2708\uFE0F";
+        } else if ("JOB".equals(categoryKey)) {
+            return "\uD83D\uDCBC";
+        } else if ("FREELANCE".equals(categoryKey)) {
+            return "\uD83D\uDE80";
+        }
+        return "\u2B50";
+    }
+
     static class ViewHolder {
         View viewAccent;
+        TextView tvIcon;
         TextView tvTitle;
         TextView tvSubtitle;
     }

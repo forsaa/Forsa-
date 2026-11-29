@@ -85,6 +85,13 @@
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
+                <tn.forsa.app.design.ArchGaugeView
+                    android:id="@+id/archGaugeMsd"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp" />
+
                 <ProgressBar
                     android:id="@+id/pbMsdGauge"
                     style="?android:attr/progressBarStyleHorizontal"

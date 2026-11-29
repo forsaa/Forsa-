@@ -1,32 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tunisian-inspired palette -->
-    <color name="color_primary">#1E5AA8</color>
-    <color name="color_primary_dark">#11376A</color>
-    <color name="color_primary_gradient_end">#2D6FC4</color>
-    <color name="color_primary_light">#E8F0FA</color>
-    <color name="color_primary_tint">#EEF4FC</color>
-    <color name="color_primary_border">#C4D7F2</color>
+    <!-- FORSA "Indigo" tokens: INK (indigo) and CHAUX (lime-wash) -->
+    <color name="ink">#0E2238</color>
+    <color name="ink_deep">#000B1A</color>
+    <color name="ink_soft">#1B3552</color>
+    <color name="ink_muted">#8FA3BD</color>
+    <color name="ink_pale">#D2E4FF</color>
 
-    <color name="color_accent_red">#D32F2F</color>
-    <color name="color_accent_red_light">#FDECEA</color>
-    <color name="color_gold_sand">#E5A93C</color>
-    <color name="color_gold_sand_bg">#FFF4DC</color>
+    <!-- Terracotta family (actions) -->
+    <color name="terracotta">#A43C1F</color>
+    <color name="terracotta_soft">#FE7E5B</color>
+    <color name="terracotta_pale">#FFDBD1</color>
 
-    <color name="color_background">#FFF8F0</color>
+    <!-- Saffron family (notices) -->
+    <color name="saffron">#FFB86E</color>
+    <color name="saffron_pale">#FFDCBD</color>
+    <color name="saffron_ink">#693C00</color>
+
+    <!-- Chaux surfaces -->
+    <color name="chaux">#FEF9F0</color>
+    <color name="chaux_low">#F8F3EA</color>
+    <color name="chaux_mid">#F2EDE4</color>
+    <color name="chaux_high">#ECE8DF</color>
+    <color name="chaux_highest">#E7E2D9</color>
+    <color name="paper">#FFFFFF</color>
+
+    <!-- Indigo text & divider tokens -->
+    <color name="text_primary">#1D1C16</color>
+    <color name="text_secondary">#44474D</color>
+    <color name="text_muted">#5F6670</color>
+    <color name="line">#C4C6CD</color>
+
+    <!-- Eligibility statuses -->
+    <color name="status_eligible">#27533B</color>
+    <color name="status_potential">#985A00</color>
+    <color name="status_not_eligible">#B84A2B</color>
+    <color name="status_insufficient">#5F6670</color>
+
+    <!-- Legacy palette aliases (kept for secondary screens) -->
+    <color name="color_primary">#0E2238</color>
+    <color name="color_primary_dark">#000B1A</color>
+    <color name="color_primary_gradient_end">#1B3552</color>
+    <color name="color_primary_light">#D2E4FF</color>
+    <color name="color_primary_tint">#F8F3EA</color>
+    <color name="color_primary_border">#C4C6CD</color>
+
+    <color name="color_accent_red">#A43C1F</color>
+    <color name="color_accent_red_light">#FFDBD1</color>
+    <color name="color_gold_sand">#FFB86E</color>
+    <color name="color_gold_sand_bg">#FFDCBD</color>
+
+    <color name="color_background">#FEF9F0</color>
     <color name="color_surface">#FFFFFF</color>
-    <color name="color_border">#E8DFD3</color>
+    <color name="color_border">#C4C6CD</color>
 
-    <!-- Eligibility status colors -->
-    <color name="color_eligible">#2E9E6B</color>
+    <color name="color_eligible">#27533B</color>
     <color name="color_eligible_bg">#E8F6EF</color>
-    <color name="color_potential">#F29D38</color>
-    <color name="color_potential_bg">#FEF4E6</color>
-    <color name="color_insufficient">#9AA5B1</color>
-    <color name="color_insufficient_bg">#F1F3F5</color>
+    <color name="color_potential">#985A00</color>
+    <color name="color_potential_bg">#FFDCBD</color>
+    <color name="color_insufficient">#5F6670</color>
+    <color name="color_insufficient_bg">#F2EDE4</color>
 
-    <!-- Text colors -->
-    <color name="color_text_primary">#1C2430</color>
-    <color name="color_text_secondary">#5C6773</color>
+    <color name="color_text_primary">#1D1C16</color>
+    <color name="color_text_secondary">#44474D</color>
     <color name="color_white">#FFFFFF</color>
 </resources>

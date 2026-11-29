@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_ar">فرصة</string>
+    <string name="app_name_latin">FORSA</string>
+    <string name="nav_opps">Opportunités</string>
+    <string name="nav_passport">Passeport</string>
+
+    <string name="hero_label">Espace étudiant</string>
+    <string name="hero_welcome">Marhbe bik, %1$s</string>
+    <string name="hero_sub">Tes options, vérifiées contre les règles officielles publiées. Sans bluff.</string>
+
+    <string name="msd_title">Dossier académique MSD</string>
+    <string name="msd_threshold_label">Seuil de la circulaire 50/26</string>
+    <string name="msd_current_label">Ta MSD actuelle</string>
+    <string name="msd_not_computed">Non calculée</string>
+    <string name="msd_hint">Il manque encore des notes pour calculer ta MSD.</string>
+    <string name="msd_quote_title">« Yezzi, kammel el profil »</string>
+    <string name="msd_quote_body">Saisis tes moyennes Bac, L1 et L2 pour activer la vérification des règles.</string>
+    <string name="btn_open_passport">Compléter mon passeport</string>
+
+    <string name="stat_advisors">Conseillers</string>
+    <string name="stat_departments">Pôles</string>
+    <string name="stat_open">Ouvertes</string>
+
+    <string name="paths_kicker">Orientation</string>
+    <string name="paths_title">Les 4 voies après la Licence</string>
+    <string name="quick_passport">Passeport</string>
+    <string name="quick_advisors">Conseillers</string>
+    <string name="quick_plan">Plan 90j</string>
+
+    <string name="honesty_body">Aucune recommandation sans source. Aucune équivalence non vérifiée présentée comme un fait. Aucune opportunité expirée affichée comme ouverte. La compatibilité n’est pas une probabilité d’admission.</string>
+
+    <string name="compat_label">Compatibilité avec les critères publiés</string>
+    <string name="compat_disclaimer">Ce n’est PAS une probabilité d’admission.</string>
+    <string name="see_details">Voir le détail</string>
+    <string name="cd_edit">Modifier</string>
+    <string name="cd_delete">Supprimer</string>
+</resources>

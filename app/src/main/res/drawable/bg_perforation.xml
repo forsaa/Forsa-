@@ -1,0 +1,4 @@
+<!-- Dashed ticket divider: use on a 2dp-high View with setLayerType(LAYER_TYPE_SOFTWARE, null) (set in item_opportunity). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="line">
+    <stroke android:width="2dp" android:color="@color/line" android:dashWidth="6dp" android:dashGap="4dp"/>
+</shape>

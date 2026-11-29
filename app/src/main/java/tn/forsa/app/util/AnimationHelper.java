@@ -1,5 +1,6 @@
 package tn.forsa.app.util;
 
+import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.app.Activity;
@@ -12,6 +13,7 @@ import android.provider.Settings;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.view.animation.PathInterpolator;
 import android.widget.ProgressBar;
@@ -27,7 +29,11 @@ import tn.forsa.app.R;
  */
 public class AnimationHelper {
 
-    private static final PathInterpolator SNAPPY_EASE = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final PathInterpolator SNAPPY_EASE   = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    // MD3 Emphasized entrance — fast deceleration with a subtle overshoot feel
+    private static final PathInterpolator ENTRANCE_EASE = new PathInterpolator(0.05f, 0.7f, 0.1f, 1f);
+    // Gentle ambient ease-in-out for looping elements
+    private static final PathInterpolator FLOAT_EASE    = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
 
     /**
      * Checks Android's "Remove animations" / Animator duration scale accessibility setting.
@@ -199,5 +205,145 @@ public class AnimationHelper {
         if (!isReducedMotionEnabled(activity)) {
             activity.overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
         }
+    }
+
+    /**
+     * Staggered entrance with the MD3 Emphasized easing — each element falls from
+     * 36dp above, with per-element delay (standard 65ms budget).
+     * Better than staggerFadeSlideUp because the emphasized curve has a subtle
+     * "settle" that makes cards feel like physical paper landing.
+     */
+    public static void staggerDropSettle(View... views) {
+        for (int i = 0; i < views.length; i++) {
+            View v = views[i];
+            if (v == null) continue;
+            if (isReducedMotionEnabled(v.getContext())) {
+                v.setAlpha(1f);
+                v.setTranslationY(0f);
+                continue;
+            }
+            v.setAlpha(0f);
+            v.setTranslationY(36f);
+            v.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(i * 65L)
+                    .setDuration(400L)
+                    .setInterpolator(ENTRANCE_EASE)
+                    .start();
+        }
+    }
+
+    /**
+     * Card entrance from each of the four corners — first card from bottom-left,
+     * second from bottom-right, third from top-left, fourth from top-right.
+     * Gives grid cards a "spreading" feel instead of all coming from one direction.
+     */
+    public static void cornerEntrance(View... views) {
+        float[][] offsets = {
+                { -24f,  24f },  // bottom-left  → slide right + up
+                {  24f,  24f },  // bottom-right → slide left + up
+                { -24f, -24f },  // top-left     → slide right + down
+                {  24f, -24f },  // top-right    → slide left + down
+        };
+        for (int i = 0; i < views.length; i++) {
+            View v = views[i];
+            if (v == null) continue;
+            if (isReducedMotionEnabled(v.getContext())) {
+                v.setAlpha(1f);
+                v.setTranslationX(0f);
+                v.setTranslationY(0f);
+                continue;
+            }
+            float[] off = offsets[i % offsets.length];
+            v.setAlpha(0f);
+            v.setTranslationX(off[0]);
+            v.setTranslationY(off[1]);
+            v.animate()
+                    .alpha(1f)
+                    .translationX(0f)
+                    .translationY(0f)
+                    .setStartDelay(80L + i * 55L)
+                    .setDuration(360L)
+                    .setInterpolator(ENTRANCE_EASE)
+                    .start();
+        }
+    }
+
+    /**
+     * Morphs a view's background color from one color to another.
+     * Uses ArgbEvaluator so intermediate colors pass through hue space correctly.
+     */
+    public static void morphBackgroundColor(View view, int fromColor, int toColor) {
+        if (view == null) return;
+        if (isReducedMotionEnabled(view.getContext())) {
+            view.setBackgroundColor(toColor);
+            return;
+        }
+        ValueAnimator anim = ValueAnimator.ofObject(new ArgbEvaluator(), fromColor, toColor);
+        anim.setDuration(300);
+        anim.setInterpolator(SNAPPY_EASE);
+        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator animation) {
+                view.setBackgroundColor((int) animation.getAnimatedValue());
+            }
+        });
+        anim.start();
+    }
+
+    /**
+     * Reveals a view with a scale-from-center + fade (like a dialog pop).
+     * Good for eligibility badge / status chip updates.
+     */
+    public static void revealPop(View view) {
+        if (view == null) return;
+        if (isReducedMotionEnabled(view.getContext())) {
+            view.setAlpha(1f);
+            view.setScaleX(1f);
+            view.setScaleY(1f);
+            return;
+        }
+        view.setAlpha(0f);
+        view.setScaleX(0.72f);
+        view.setScaleY(0.72f);
+        view.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(280)
+                .setInterpolator(new OvershootInterpolator(1.6f))
+                .start();
+    }
+
+    /**
+     * Error shake — 3 horizontal oscillations. Used when eligibility check fails.
+     */
+    public static void shakeError(View view) {
+        if (view == null || isReducedMotionEnabled(view.getContext())) return;
+        ObjectAnimator shake = ObjectAnimator.ofFloat(view, "translationX",
+                0f, -14f, 14f, -10f, 10f, -6f, 6f, 0f);
+        shake.setDuration(380);
+        shake.setInterpolator(new DecelerateInterpolator());
+        shake.start();
+    }
+
+    /**
+     * Starts an Activity with a shared-element transition on the given pair.
+     * Falls back to slide transition if Build < L or reduced motion.
+     */
+    public static void startActivityShared(Activity activity, Intent intent,
+                                            View sharedElement, String transitionName) {
+        if (isReducedMotionEnabled(activity)
+                || Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
+            startActivityAnimated(activity, intent);
+            return;
+        }
+        if (sharedElement != null) {
+            sharedElement.setTransitionName(transitionName);
+        }
+        Bundle options = ActivityOptions.makeSceneTransitionAnimation(
+                activity, sharedElement, transitionName).toBundle();
+        activity.startActivity(intent, options);
     }
 }

@@ -17,11 +17,11 @@ import java.util.ArrayList;
 import tn.forsa.app.R;
 import tn.forsa.app.adapter.OpportunityAdapter;
 import tn.forsa.app.data.DataStore;
+import tn.forsa.app.design.BottomNav;
 import tn.forsa.app.engine.EligibilityEngine;
 import tn.forsa.app.model.EligibilityResult;
 import tn.forsa.app.model.Opportunity;
 import tn.forsa.app.util.AnimationHelper;
-import tn.forsa.app.util.BottomNavHelper;
 
 /**
  * Role: Displays all evaluated post-Licence opportunities in a ListView with category chips
@@ -63,7 +63,7 @@ public class OpportunitiesActivity extends AppCompatActivity {
         setupAdapter();
         setupFilterChips();
         setupCheckBox();
-        BottomNavHelper.setup(this, BottomNavHelper.TAB_OPPORTUNITIES);
+        BottomNav.setup(this, BottomNav.OPPS);
 
         applyFilters();
     }
@@ -98,7 +98,17 @@ public class OpportunitiesActivity extends AppCompatActivity {
                 Opportunity selected = filteredOpportunities.get(position);
                 Intent intent = new Intent(OpportunitiesActivity.this, OpportunityDetailsActivity.class);
                 intent.putExtra(EXTRA_OPPORTUNITY_ID, selected.getId());
-                AnimationHelper.startActivityAnimated(OpportunitiesActivity.this, intent);
+                View statusBadge = view.findViewById(R.id.tvOppStamp);
+                if (statusBadge != null) {
+                    AnimationHelper.startActivityShared(
+                            OpportunitiesActivity.this,
+                            intent,
+                            statusBadge,
+                            "opp_status_badge"
+                    );
+                } else {
+                    AnimationHelper.startActivityAnimated(OpportunitiesActivity.this, intent);
+                }
             }
         });
     }

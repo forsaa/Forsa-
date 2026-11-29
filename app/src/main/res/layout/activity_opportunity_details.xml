@@ -125,10 +125,10 @@
                     android:orientation="horizontal"
                     android:padding="10dp">
 
-                    <tn.forsa.app.util.CompatibilityArcView
-                        android:id="@+id/arcCompatibility"
-                        android:layout_width="74dp"
-                        android:layout_height="74dp" />
+                    <tn.forsa.app.design.ArchGaugeView
+                        android:id="@+id/archCompatibility"
+                        android:layout_width="110dp"
+                        android:layout_height="wrap_content" />
 
                     <TextView
                         android:id="@+id/tvDetailCompatibility"

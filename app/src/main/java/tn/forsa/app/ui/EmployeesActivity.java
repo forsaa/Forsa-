@@ -27,8 +27,8 @@ import java.util.Locale;
 import tn.forsa.app.R;
 import tn.forsa.app.adapter.EmployeeAdapter;
 import tn.forsa.app.data.DataStore;
+import tn.forsa.app.design.BottomNav;
 import tn.forsa.app.model.Employee;
-import tn.forsa.app.util.BottomNavHelper;
 
 /**
  * Role: Displays the list of guidance-office advisors (Employees) with live search,
@@ -84,7 +84,7 @@ public class EmployeesActivity extends AppCompatActivity {
         setupSearch();
         setupFilterChips();
         setupFab();
-        BottomNavHelper.setup(this, BottomNavHelper.TAB_ADVISORS);
+        BottomNav.setup(this, BottomNav.ADVISORS);
 
         applyFilters();
     }

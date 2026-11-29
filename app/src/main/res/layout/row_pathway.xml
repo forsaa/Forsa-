@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One numbered pathway row (01..04). Included 4 times in activity_main with different ids; texts are set in Java. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="64dp"
+    android:background="@drawable/bg_card"
+    android:clickable="true" android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <TextView android:id="@+id/tvPathNumber" style="@style/Forsa.Headline"
+        android:layout_width="36dp" android:layout_height="wrap_content"
+        android:textColor="@color/terracotta"/>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvPathTitle" style="@style/Forsa.Title"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/ink" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvPathSub" style="@style/Forsa.Meta"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <ImageView android:layout_width="24dp" android:layout_height="24dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right" app:tint="@color/ink"/>
+</LinearLayout>
+

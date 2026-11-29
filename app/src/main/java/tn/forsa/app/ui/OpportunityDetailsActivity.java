@@ -19,13 +19,14 @@ import java.util.ArrayList;
 import tn.forsa.app.R;
 import tn.forsa.app.adapter.DocumentCheckAdapter;
 import tn.forsa.app.data.DataStore;
+import tn.forsa.app.design.ArchGaugeView;
+import tn.forsa.app.design.StatusStyle;
 import tn.forsa.app.engine.EligibilityEngine;
 import tn.forsa.app.model.DocumentItem;
 import tn.forsa.app.model.EligibilityResult;
 import tn.forsa.app.model.Employee;
 import tn.forsa.app.model.Opportunity;
 import tn.forsa.app.util.AnimationHelper;
-import tn.forsa.app.util.CompatibilityArcView;
 import tn.forsa.app.util.EligibilityUiHelper;
 
 /**
@@ -41,7 +42,7 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
     private TextView tvDetailTitle;
     private TextView tvDetailInstitution;
     private TextView tvDetailMeta;
-    private CompatibilityArcView arcCompatibility;
+    private ArchGaugeView archCompatibility;
     private TextView tvDetailCompatibility;
     private TextView tvDetailFormalReasons;
     private TextView tvDetailPersonalFit;
@@ -86,7 +87,7 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         tvDetailTitle = findViewById(R.id.tvDetailTitle);
         tvDetailInstitution = findViewById(R.id.tvDetailInstitution);
         tvDetailMeta = findViewById(R.id.tvDetailMeta);
-        arcCompatibility = findViewById(R.id.arcCompatibility);
+        archCompatibility = findViewById(R.id.archCompatibility);
         tvDetailCompatibility = findViewById(R.id.tvDetailCompatibility);
         tvDetailFormalReasons = findViewById(R.id.tvDetailFormalReasons);
         tvDetailPersonalFit = findViewById(R.id.tvDetailPersonalFit);
@@ -99,12 +100,14 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         tvDetailVerified = findViewById(R.id.tvDetailVerified);
         tvDetailNotes = findViewById(R.id.tvDetailNotes);
         btnTalkToAdvisor = findViewById(R.id.btnTalkToAdvisor);
+        tvDetailStatusBadge.setTransitionName("opp_status_badge");
+        AnimationHelper.attachTouchScale(btnTalkToAdvisor, btnBackOppDetails);
     }
 
     private void populateDetails() {
         EligibilityResult result = EligibilityEngine.evaluate(DataStore.currentStudent, opportunity);
 
-        EligibilityUiHelper.applyStatusBadge(this, tvDetailStatusBadge, result.getStatus());
+        StatusStyle.apply(tvDetailStatusBadge, result.getStatus().name());
         EligibilityUiHelper.applyDeadlineBadge(this, tvDetailDeadlineBadge, opportunity);
 
         tvDetailTitle.setText(opportunity.getTitle());
@@ -113,10 +116,8 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         tvDetailCompatibility.setText(
                 getString(R.string.opp_compatibility_label, result.getCompatibilityPercent())
         );
-        arcCompatibility.setCompatibility(
-                result.getCompatibilityPercent(),
-                getArcColorForStatus(result.getStatus())
-        );
+        archCompatibility.setPin(-1f);
+        archCompatibility.setProgress(result.getCompatibilityPercent() / 100f, true);
 
         tvDetailFormalReasons.setText(formatBulletLines(result.getReasons()));
         tvDetailPersonalFit.setText(formatBulletLines(result.getPersonalFitNotes()));

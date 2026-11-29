@@ -193,6 +193,6 @@
             app:tint="@color/color_white" />
     </FrameLayout>
 
-    <include layout="@layout/view_bottom_nav" />
+    <include layout="@layout/nav_bottom" />
 
 </LinearLayout>

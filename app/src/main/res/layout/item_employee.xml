@@ -1,92 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ListView row for EmployeeAdapter (BaseAdapter + ViewHolder): arch-top advisor card. Keeps edit/delete icons from the PDF. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_card_interactive"
-    android:elevation="2dp"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_arch_card"
+    android:orientation="vertical">
 
-    <!-- Circular avatar with initials -->
-    <TextView
-        android:id="@+id/tvAvatar"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/bg_avatar_circle"
-        android:gravity="center"
-        android:textColor="@color/color_white"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+    <!-- Indigo header band (follows the arch): department label -->
+    <TextView android:id="@+id/tvEmpDepartment" style="@style/Forsa.Label.OnInk"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/bg_arch_card_header"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp" android:paddingBottom="10dp"
+        android:textColor="@color/ink_pale" android:textSize="10sp"/>
 
-    <!-- Advisor details -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="8dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvFullName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/color_text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <tn.forsa.app.design.OctagonAvatarView
+            android:id="@+id/avatarEmployee"
+            android:layout_width="64dp" android:layout_height="64dp"
+            app:fillColor="@color/ink"/>
 
-        <TextView
-            android:id="@+id/tvRole"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="13sp" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvEmpName" style="@style/Forsa.Headline"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvEmpPoste" style="@style/Forsa.Body"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvEmpPhone" style="@style/Forsa.Meta"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+        </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvDepartment"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:background="@drawable/bg_badge_rounded"
-            android:paddingStart="8dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="2dp"
-            android:textColor="@color/color_primary"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvPhone"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="12sp" />
+        <ImageButton android:id="@+id/btnEmpEdit"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_edit" android:src="@drawable/ic_edit" app:tint="@color/ink"/>
+        <ImageButton android:id="@+id/btnEmpDelete"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_delete" android:src="@drawable/ic_delete" app:tint="@color/status_not_eligible"/>
     </LinearLayout>
-
-    <!-- Edit and Delete action icons (48dp touch targets per Material guidelines) -->
-    <ImageButton
-        android:id="@+id/btnRowEdit"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cd_edit_employee"
-        android:padding="12dp"
-        android:src="@drawable/ic_edit"
-        app:tint="@color/color_primary" />
-
-    <ImageButton
-        android:id="@+id/btnRowDelete"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/cd_delete_employee"
-        android:padding="12dp"
-        android:src="@drawable/ic_delete"
-        app:tint="@color/color_accent_red" />
-
 </LinearLayout>
+
