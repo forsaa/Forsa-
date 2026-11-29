@@ -29,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
 
     private OctagonAvatarView avatarProfile;
     private TextView tvWelcome;
+    private TextView tvHomeInstitution;
     private TextView tvPassportBadge;
     private TextView tvPassportStamp;
     private TextView tvMsdCurrent;
@@ -64,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
     private void bindViews() {
         avatarProfile = findViewById(R.id.avatarProfile);
         tvWelcome = findViewById(R.id.tvWelcome);
+        tvHomeInstitution = findViewById(R.id.tvHomeInstitution);
         tvPassportBadge = findViewById(R.id.tvPassportBadge);
         tvPassportStamp = findViewById(R.id.tvPassportStamp);
         tvMsdCurrent = findViewById(R.id.tvMsdCurrent);
@@ -96,6 +98,12 @@ public class MainActivity extends AppCompatActivity {
         } else {
             tvWelcome.setText(R.string.home_welcome);
             avatarProfile.setInitials("FS");
+        }
+
+        if (student != null && student.getInstitution() != null && !student.getInstitution().trim().isEmpty()) {
+            tvHomeInstitution.setText(student.getInstitution().trim());
+        } else {
+            tvHomeInstitution.setText(R.string.app_subtitle);
         }
 
         if (student != null && student.getMsd() >= 0 && student.getAgeOnSept2027() > 0) {

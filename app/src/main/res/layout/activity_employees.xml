@@ -3,39 +3,56 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background"
+    android:background="@color/chaux"
     android:orientation="vertical">
 
-    <!-- Header bar -->
-    <LinearLayout
+    <!-- Top Indigo Bar -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_header_curved"
-        android:elevation="4dp"
-        android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="18dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="18dp">
+        android:layout_height="56dp"
+        android:background="@color/ink">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/noto_naskh_arabic"
+                android:text="@string/app_name_ar"
+                android:textColor="@color/chaux"
+                android:textSize="20sp" />
+
+            <TextView
+                style="@style/Forsa.Label.OnInk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="@string/app_name_latin"
+                android:textColor="@color/ink_pale" />
+        </LinearLayout>
 
         <TextView
+            android:id="@+id/tvEmployeesCount"
+            style="@style/Forsa.Label.OnInk"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/employees_title"
-            android:textColor="@color/color_white"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:layout_gravity="center_vertical|end"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_tag"
+            android:backgroundTint="@color/ink_soft"
+            android:paddingStart="10dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="5dp"
+            android:textColor="@color/ink_pale"
+            android:textSize="10sp" />
+    </FrameLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="@string/employees_subtitle"
-            android:textColor="@color/color_primary_light"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <!-- Main content + FloatingActionButton -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -45,28 +62,88 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingStart="12dp"
+            android:paddingStart="@dimen/page_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="12dp">
+            android:paddingEnd="@dimen/page_margin">
 
-            <!-- Search box -->
-            <EditText
-                android:id="@+id/etSearchEmployee"
+            <!-- Indigo Hero Card with Zellige -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_indigo">
+
+                <tn.forsa.app.design.ZelligeView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:cellSize="36dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/Forsa.Label.OnInk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nav_advisors"
+                        android:textColor="@color/terracotta_soft" />
+
+                    <TextView
+                        style="@style/Forsa.Display.OnInk"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/employees_title"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        style="@style/Forsa.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/employees_subtitle"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Search box card -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
-                android:background="@drawable/bg_card_rounded"
-                android:drawableStart="@drawable/ic_search"
-                android:drawablePadding="10dp"
-                android:hint="@string/search_employee_hint"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:textColor="@color/color_text_primary"
-                android:textColorHint="@color/color_text_secondary"
-                android:textSize="14sp" />
+                android:paddingEnd="12dp">
 
-            <!-- Department filter chips -->
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/text_muted" />
+
+                <EditText
+                    android:id="@+id/etSearchEmployee"
+                    style="@style/Forsa.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/search_employee_hint"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Department Filter Chips -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -74,110 +151,96 @@
                 android:scrollbars="none">
 
                 <LinearLayout
-                    android:id="@+id/chipContainer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/chipAll"
+                        style="@style/Forsa.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
                         android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_selected"
+                        android:background="@drawable/bg_chip_active"
                         android:gravity="center"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"
                         android:text="@string/filter_all"
-                        android:textColor="@color/color_white"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/paper" />
 
                     <TextView
                         android:id="@+id/chipDeptMaster"
+                        style="@style/Forsa.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
                         android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_default"
+                        android:background="@drawable/bg_chip_idle"
                         android:gravity="center"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"
                         android:text="@string/dept_master"
-                        android:textColor="@color/color_text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="@color/text_secondary" />
 
                     <TextView
                         android:id="@+id/chipDeptScholarships"
+                        style="@style/Forsa.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
                         android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_default"
+                        android:background="@drawable/bg_chip_idle"
                         android:gravity="center"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"
                         android:text="@string/dept_scholarships"
-                        android:textColor="@color/color_text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="@color/text_secondary" />
 
                     <TextView
                         android:id="@+id/chipDeptJobs"
+                        style="@style/Forsa.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
                         android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_default"
+                        android:background="@drawable/bg_chip_idle"
                         android:gravity="center"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"
                         android:text="@string/dept_jobs"
-                        android:textColor="@color/color_text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="@color/text_secondary" />
 
                     <TextView
                         android:id="@+id/chipDeptEntrepreneurship"
+                        style="@style/Forsa.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
-                        android:background="@drawable/bg_chip_default"
+                        android:background="@drawable/bg_chip_idle"
                         android:gravity="center"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"
                         android:text="@string/dept_entrepreneurship"
-                        android:textColor="@color/color_text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="@color/text_secondary" />
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <TextView
-                android:id="@+id/tvEmployeesCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="6dp"
-                android:textColor="@color/color_text_secondary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <!-- ListView required by assignment -->
             <ListView
                 android:id="@+id/lvEmployees"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:layout_marginTop="10dp"
                 android:layout_weight="1"
                 android:clipToPadding="false"
                 android:divider="@android:color/transparent"
-                android:dividerHeight="10dp"
-                android:layoutAnimation="@anim/layout_anim_fall_down"
+                android:dividerHeight="12dp"
                 android:paddingBottom="80dp" />
 
             <TextView
                 android:id="@+id/tvEmptyEmployees"
+                style="@style/Forsa.Body"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:gravity="center"
                 android:padding="24dp"
                 android:text="@string/employees_empty"
-                android:textColor="@color/color_text_secondary"
-                android:textSize="15sp"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -189,8 +252,8 @@
             android:layout_margin="16dp"
             android:contentDescription="@string/cd_add_employee"
             android:src="@drawable/ic_add"
-            app:backgroundTint="@color/color_primary"
-            app:tint="@color/color_white" />
+            app:backgroundTint="@color/terracotta"
+            app:tint="@color/paper" />
     </FrameLayout>
 
     <include layout="@layout/nav_bottom" />

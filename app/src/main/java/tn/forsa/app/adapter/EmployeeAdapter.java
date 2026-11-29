@@ -64,6 +64,7 @@ public class EmployeeAdapter extends BaseAdapter {
             holder.tvEmpName = convertView.findViewById(R.id.tvEmpName);
             holder.tvEmpPoste = convertView.findViewById(R.id.tvEmpPoste);
             holder.tvEmpPhone = convertView.findViewById(R.id.tvEmpPhone);
+            holder.tvEmpEmail = convertView.findViewById(R.id.tvEmpEmail);
             holder.btnEmpEdit = convertView.findViewById(R.id.btnEmpEdit);
             holder.btnEmpDelete = convertView.findViewById(R.id.btnEmpDelete);
             convertView.setTag(holder);
@@ -78,6 +79,7 @@ public class EmployeeAdapter extends BaseAdapter {
         holder.tvEmpName.setText(employee.getNomComplet());
         holder.tvEmpPoste.setText(employee.getPoste());
         holder.tvEmpPhone.setText(employee.getTelephone());
+        holder.tvEmpEmail.setText(employee.getEmail());
 
         convertView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -115,6 +117,7 @@ public class EmployeeAdapter extends BaseAdapter {
         TextView tvEmpName;
         TextView tvEmpPoste;
         TextView tvEmpPhone;
+        TextView tvEmpEmail;
         ImageButton btnEmpEdit;
         ImageButton btnEmpDelete;
     }

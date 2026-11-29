@@ -11,6 +11,7 @@ import java.util.ArrayList;
 
 import tn.forsa.app.R;
 import tn.forsa.app.data.DataStore;
+import tn.forsa.app.design.MiniRingView;
 import tn.forsa.app.design.StatusStyle;
 import tn.forsa.app.engine.EligibilityEngine;
 import tn.forsa.app.model.EligibilityResult;
@@ -56,8 +57,8 @@ public class OpportunityAdapter extends BaseAdapter {
             holder.tvOppInstitution = convertView.findViewById(R.id.tvOppInstitution);
             holder.tvOppStamp = convertView.findViewById(R.id.tvOppStamp);
             holder.viewPerforation = convertView.findViewById(R.id.viewPerforation);
+            holder.ringOppCompat = convertView.findViewById(R.id.ringOppCompat);
             holder.tvOppReason = convertView.findViewById(R.id.tvOppReason);
-            holder.tvOppCompat = convertView.findViewById(R.id.tvOppCompat);
             holder.tvOppDeadline = convertView.findViewById(R.id.tvOppDeadline);
             convertView.setTag(holder);
         } else {
@@ -72,6 +73,7 @@ public class OpportunityAdapter extends BaseAdapter {
         holder.tvOppInstitution.setText(opportunity.getInstitution());
         StatusStyle.apply(holder.tvOppStamp, result.getStatus().name());
         holder.viewPerforation.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        holder.ringOppCompat.setPercent(result.getCompatibilityPercent());
 
         if (result.getReasons() != null && !result.getReasons().isEmpty()) {
             holder.tvOppReason.setText(result.getReasons().get(0));
@@ -79,15 +81,13 @@ public class OpportunityAdapter extends BaseAdapter {
             holder.tvOppReason.setText(opportunity.getNotes());
         }
 
-        holder.tvOppCompat.setText(result.getCompatibilityPercent() + " %");
-
         long daysLeft = EligibilityEngine.getDaysLeft(opportunity.getDeadline());
         if (daysLeft == Long.MAX_VALUE) {
             holder.tvOppDeadline.setText(R.string.deadline_continuous);
         } else if (daysLeft < 0) {
             holder.tvOppDeadline.setText(R.string.deadline_closed);
         } else {
-            holder.tvOppDeadline.setText("J-" + daysLeft);
+            holder.tvOppDeadline.setText("J-" + daysLeft + " (" + opportunity.getDeadline() + ")");
         }
 
         return convertView;
@@ -99,8 +99,8 @@ public class OpportunityAdapter extends BaseAdapter {
         TextView tvOppInstitution;
         TextView tvOppStamp;
         View viewPerforation;
+        MiniRingView ringOppCompat;
         TextView tvOppReason;
-        TextView tvOppCompat;
         TextView tvOppDeadline;
     }
 }

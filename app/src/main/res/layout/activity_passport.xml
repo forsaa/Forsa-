@@ -6,15 +6,17 @@
     android:background="@color/color_background"
     android:orientation="vertical">
 
-    <!-- Header -->
+    <!-- Indigo Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_header_curved"
-        android:elevation="4dp"
+        android:background="@color/ink"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:paddingStart="8dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
 
         <ImageButton
             android:id="@+id/btnBackPassport"
@@ -24,29 +26,28 @@
             android:contentDescription="@string/btn_back"
             android:padding="12dp"
             android:src="@drawable/ic_back"
-            app:tint="@color/color_white" />
+            app:tint="@color/chaux" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
+                style="@style/Forsa.Display.OnInk"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/passport_title"
-                android:textColor="@color/color_white"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="22sp" />
 
             <TextView
+                style="@style/Forsa.Meta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/passport_subtitle"
-                android:textColor="@color/color_primary_light"
-                android:textSize="12sp" />
+                android:textColor="@color/ink_muted" />
         </LinearLayout>
     </LinearLayout>
 

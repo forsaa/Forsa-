@@ -56,16 +56,60 @@
                         android:layout_marginTop="4dp" android:text="@string/hero_sub"
                         android:textColor="@color/ink_muted"/>
 
-                    <!-- Arch panel: shows the passport state (set text from Java) -->
-                    <FrameLayout android:layout_width="match_parent" android:layout_height="88dp"
-                        android:layout_marginTop="18dp" android:background="@drawable/bg_arch_panel">
-                        <tn.forsa.app.design.ZelligeView
-                            android:layout_width="match_parent" android:layout_height="match_parent"
-                            app:cellSize="28dp"/>
-                        <TextView android:id="@+id/tvPassportBadge" style="@style/Forsa.Label.OnInk"
-                            android:layout_width="match_parent" android:layout_height="match_parent"
-                            android:gravity="center" android:text="Passeport incomplet"
-                            android:textColor="@color/ink_pale"/>
+                    <!-- Arch panel: Tunisian door photo clipped to arch + bottom scrim -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="164dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_arch_panel"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_tunisian_door" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_arch_scrim" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="12dp">
+
+                            <TextView
+                                android:id="@+id/tvHomeInstitution"
+                                style="@style/Forsa.Label.OnInk"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_tag"
+                                android:backgroundTint="@color/ink"
+                                android:paddingStart="10dp"
+                                android:paddingTop="5dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="5dp"
+                                android:textColor="@color/chaux"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:id="@+id/tvPassportBadge"
+                                style="@style/Forsa.Label.OnInk"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:textColor="@color/saffron"
+                                android:textSize="10sp" />
+                        </LinearLayout>
                     </FrameLayout>
                 </LinearLayout>
             </FrameLayout>

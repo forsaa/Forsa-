@@ -1,46 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ListView row for EmployeeAdapter (BaseAdapter + ViewHolder): arch-top advisor card. Keeps edit/delete icons from the PDF. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
     android:background="@drawable/bg_arch_card"
     android:orientation="vertical">
 
     <!-- Indigo header band (follows the arch): department label -->
-    <TextView android:id="@+id/tvEmpDepartment" style="@style/Forsa.Label.OnInk"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView
+        android:id="@+id/tvEmpDepartment"
+        style="@style/Forsa.Label.OnInk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@drawable/bg_arch_card_header"
-        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp" android:paddingBottom="10dp"
-        android:textColor="@color/ink_pale" android:textSize="10sp"/>
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/ink_pale"
+        android:textSize="10sp" />
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <tn.forsa.app.design.OctagonAvatarView
-            android:id="@+id/avatarEmployee"
-            android:layout_width="64dp" android:layout_height="64dp"
-            app:fillColor="@color/ink"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/tvEmpName" style="@style/Forsa.Headline"
-                android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            <TextView android:id="@+id/tvEmpPoste" style="@style/Forsa.Body"
-                android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            <TextView android:id="@+id/tvEmpPhone" style="@style/Forsa.Meta"
-                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+            <tn.forsa.app.design.OctagonAvatarView
+                android:id="@+id/avatarEmployee"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                app:fillColor="@color/ink" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvEmpName"
+                    style="@style/Forsa.Headline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/tvEmpPoste"
+                    style="@style/Forsa.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
         </LinearLayout>
 
-        <ImageButton android:id="@+id/btnEmpEdit"
-            android:layout_width="48dp" android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_edit" android:src="@drawable/ic_edit" app:tint="@color/ink"/>
-        <ImageButton android:id="@+id/btnEmpDelete"
-            android:layout_width="48dp" android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_delete" android:src="@drawable/ic_delete" app:tint="@color/status_not_eligible"/>
+        <!-- Chaux-low info strip (phone + email) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_low"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/tvEmpPhone"
+                style="@style/Forsa.Meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tvEmpEmail"
+                style="@style/Forsa.Meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/terracotta" />
+        </LinearLayout>
+
+        <!-- Bottom action row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnEmpEdit"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_edit"
+                android:src="@drawable/ic_edit"
+                app:tint="@color/ink" />
+
+            <ImageButton
+                android:id="@+id/btnEmpDelete"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_delete"
+                android:src="@drawable/ic_delete"
+                app:tint="@color/status_not_eligible" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>
-

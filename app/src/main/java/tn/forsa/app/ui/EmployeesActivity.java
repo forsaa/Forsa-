@@ -183,11 +183,11 @@ public class EmployeesActivity extends AppCompatActivity {
 
     private void styleSingleChip(TextView chip, boolean isSelected) {
         if (isSelected) {
-            chip.setBackgroundResource(R.drawable.bg_chip_selected);
-            chip.setTextColor(ContextCompat.getColor(this, R.color.color_white));
+            chip.setBackgroundResource(R.drawable.bg_chip_active);
+            chip.setTextColor(ContextCompat.getColor(this, R.color.paper));
         } else {
-            chip.setBackgroundResource(R.drawable.bg_chip_default);
-            chip.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+            chip.setBackgroundResource(R.drawable.bg_chip_idle);
+            chip.setTextColor(ContextCompat.getColor(this, R.color.text_secondary));
         }
     }
 

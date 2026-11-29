@@ -4,12 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
@@ -37,7 +37,7 @@ public class OpportunitiesActivity extends AppCompatActivity {
     private TextView chipOppAbroad;
     private TextView chipOppJob;
     private TextView chipOppFreelance;
-    private CheckBox cbOnlyEligible;
+    private SwitchCompat cbOnlyEligible;
     private TextView tvOpportunitiesCount;
     private ListView lvOpportunities;
     private TextView tvEmptyOpportunities;
@@ -143,11 +143,11 @@ public class OpportunitiesActivity extends AppCompatActivity {
 
     private void styleSingleChip(TextView chip, boolean isSelected) {
         if (isSelected) {
-            chip.setBackgroundResource(R.drawable.bg_chip_selected);
-            chip.setTextColor(ContextCompat.getColor(this, R.color.color_white));
+            chip.setBackgroundResource(R.drawable.bg_chip_active);
+            chip.setTextColor(ContextCompat.getColor(this, R.color.paper));
         } else {
-            chip.setBackgroundResource(R.drawable.bg_chip_default);
-            chip.setTextColor(ContextCompat.getColor(this, R.color.color_text_primary));
+            chip.setBackgroundResource(R.drawable.bg_chip_idle);
+            chip.setTextColor(ContextCompat.getColor(this, R.color.text_secondary));
         }
     }
 
