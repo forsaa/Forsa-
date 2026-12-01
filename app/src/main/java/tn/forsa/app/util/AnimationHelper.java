@@ -36,7 +36,8 @@ public class AnimationHelper {
     private static final PathInterpolator FLOAT_EASE    = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
 
     /**
-     * Checks Android's "Remove animations" / Animator duration scale accessibility setting.
+     * Vérifie si l'utilisateur a désactivé les animations dans les paramètres d'accessibilité Android.
+     * Si oui, nos méthodes appliquent directement la valeur finale sans animer.
      */
     public static boolean isReducedMotionEnabled(Context context) {
         if (context == null) {
@@ -79,8 +80,9 @@ public class AnimationHelper {
     }
 
     /**
-     * Animates a ProgressBar smoothly from its current progress to targetProgress.
-     * Cancels any ongoing animator on the same view to prevent concurrent fight and jitter.
+     * Anime une ProgressBar de sa valeur actuelle jusqu'à targetProgress.
+     * Astuce clé : on stocke l'animateur en cours dans le Tag de la vue (bar.setTag) afin de pouvoir
+     * l'annuler proprement si une nouvelle valeur arrive avant la fin (évite les tremblements).
      */
     public static void animateProgress(final ProgressBar bar, int targetProgress) {
         if (bar == null) {
@@ -91,6 +93,7 @@ public class AnimationHelper {
             bar.setProgress(clamped);
             return;
         }
+        // Récupère et annule l'ancien ObjectAnimator s'il tourne encore sur cette barre
         Object running = bar.getTag(R.id.tag_progress_animator);
         if (running instanceof ObjectAnimator) {
             ((ObjectAnimator) running).cancel();

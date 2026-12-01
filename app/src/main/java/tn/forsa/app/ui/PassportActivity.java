@@ -28,9 +28,19 @@ import tn.forsa.app.model.Student;
 import tn.forsa.app.util.AnimationHelper;
 
 /**
- * Role: Allows the Tunisian Licence (BAC+3) student to fill and edit their Student Passport.
- * Stores data in DataStore.currentStudent, validates grade ranges (0-20), manages skill chips,
- * and computes the live official Ministry MSD formula: (0.5 * Bac + L1 + L2) / 2.5.
+ * =========================================================================================
+ * CLASSE : PassportActivity (Passeport Étudiant & Simulateur de Score MSD en direct)
+ * =========================================================================================
+ * Rôle : Permet à l'étudiant de saisir son profil académique (notes Bac, L1, L2, âge,
+ * compétences techniques) et de voir sa MSD (Moyenne Spécifique du Dossier) se calculer
+ * instantanément au fur et à mesure de la frappe.
+ *
+ * Concepts clés utilisés ici :
+ * - TextWatcher : écoute chaque touche tapée dans les champs de notes pour recalculer la MSD.
+ * - Verrou `isBatchUpdating` : évite de relancer l'animation 3 fois de suite quand on clique
+ *   sur "Tester avec un profil type" (qui remplit plusieurs EditText d'un coup).
+ * - Génération dynamique de puces ("Chips") de compétences via LinearLayout + dpToPx().
+ * =========================================================================================
  */
 public class PassportActivity extends AppCompatActivity {
 
@@ -47,7 +57,10 @@ public class PassportActivity extends AppCompatActivity {
     private ArchGaugeView archGaugeMsd;
     private ProgressBar pbMsdGauge;
     private Button btnFillDemoProfile;
+    // Mémorise la valeur actuellement affichée à l'écran pour animer le compteur depuis cette valeur
     private double currentDisplayedMsd = 0.0;
+    // Drapeau de protection : mis à true pendant un remplissage groupé (ex: bouton profil démo)
+    // pour empêcher le TextWatcher de recalculer et relancer l'animation à chaque champ modifié.
     private boolean isBatchUpdating = false;
     private EditText etStudentName;
     private EditText etInstitution;
@@ -95,6 +108,7 @@ public class PassportActivity extends AppCompatActivity {
         tvPassportMsdPreview = findViewById(R.id.tvPassportMsdPreview);
         tvPassportMsdThreshold = findViewById(R.id.tvPassportMsdThreshold);
         archGaugeMsd = findViewById(R.id.archGaugeMsd);
+        // Place le repère visuel (trait rouge) sur la jauge à 12.5 / 20 (seuil officiel bourse 50/26)
         archGaugeMsd.setPin(12.5f / 20f);
         pbMsdGauge = findViewById(R.id.pbMsdGauge);
         btnFillDemoProfile = findViewById(R.id.btnFillDemoProfile);
@@ -200,10 +214,15 @@ public class PassportActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Crée dynamiquement les badges cliquables de compétences en Java (sans XML statique)
+     * et les répartit sur deux rangées horizontales.
+     */
     private void renderSkillChips() {
         llSkillChipsRow1.removeAllViews();
         llSkillChipsRow2.removeAllViews();
 
+        // Divise la liste en 2 moitiés égales pour équilibrer les deux lignes
         int half = (availableSkills.size() + 1) / 2;
         for (int i = 0; i < availableSkills.size(); i++) {
             final String skill = availableSkills.get(i);
@@ -271,6 +290,9 @@ public class PassportActivity extends AppCompatActivity {
         return false;
     }
 
+    /**
+     * Attache un TextWatcher aux 3 notes (Bac, L1, L2) pour recalculer la MSD à chaque frappe.
+     */
     private void setupMsdLivePreview() {
         TextWatcher msdWatcher = new TextWatcher() {
             @Override
@@ -292,6 +314,12 @@ public class PassportActivity extends AppCompatActivity {
         etL2Average.addTextChangedListener(msdWatcher);
     }
 
+    /**
+     * Calcule la formule MSD et anime simultanément :
+     * 1. Le compteur numérique (ex: 0.00 -> 13.56 / 20)
+     * 2. La jauge en arc de cercle (ArchGaugeView, de 0f à 1f)
+     * 3. La barre de progression horizontale (ProgressBar graduée de 0 à 2000, d'où msd * 100)
+     */
     private void updateMsdPreview() {
         if (isBatchUpdating) {
             return;
@@ -510,6 +538,11 @@ public class PassportActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Convertit des "dp" (Density-independent Pixels) en pixels physiques réels (px)
+     * selon la densité de l'écran du téléphone, car les méthodes Java (setPadding, LayoutParams)
+     * attendent uniquement des pixels.
+     */
     private int dpToPx(int dp) {
         float density = getResources().getDisplayMetrics().density;
         return Math.round(dp * density);

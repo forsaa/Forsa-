@@ -47,11 +47,12 @@ public class ArchGaugeView extends View {
         int prog = ContextCompat.getColor(context, R.color.ink);
         int pinColor = ContextCompat.getColor(context, R.color.terracotta);
         if (attrs != null) {
+            // TypedArray lit les attributs personnalisés définis dans attrs.xml (trackColor, progressColor, pinColor)
             TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.ArchGaugeView);
             track = a.getColor(R.styleable.ArchGaugeView_trackColor, track);
             prog = a.getColor(R.styleable.ArchGaugeView_progressColor, prog);
             pinColor = a.getColor(R.styleable.ArchGaugeView_pinColor, pinColor);
-            a.recycle();
+            a.recycle(); // Libère la mémoire système associée au TypedArray
         }
         for (Paint p : new Paint[]{trackPaint, progressPaint}) {
             p.setStyle(Paint.Style.STROKE);
@@ -66,7 +67,11 @@ public class ArchGaugeView extends View {
         pinPaint.setColor(pinColor);
     }
 
-    /** Sets the filled part (0..1). animate=true makes it grow smoothly. */
+    /**
+     * Définit la proportion remplie (de 0.0 à 1.0).
+     * Si la vue n'a pas encore été mesurée par Android (getWidth() == 0, ex: dans onCreate),
+     * on sauvegarde la cible dans pendingTarget pour lancer l'animation dès que onSizeChanged() sera appelé.
+     */
     public void setProgress(float target, boolean animate) {
         target = Math.max(0f, Math.min(1f, target));
         if (getWidth() == 0) {
@@ -74,12 +79,13 @@ public class ArchGaugeView extends View {
             pendingAnimate = animate;
             return;
         }
+        // Annule l'animation précédente si l'utilisateur tape vite (évite les conflits)
         if (animator != null) {
             animator.cancel();
         }
         if (!animate || isReducedMotionEnabled()) {
             progress = target;
-            invalidate();
+            invalidate(); // Demande à Android de redessiner la vue (appelle onDraw)
             return;
         }
         animator = ValueAnimator.ofFloat(progress, target);
@@ -87,7 +93,7 @@ public class ArchGaugeView extends View {
         animator.setInterpolator(EASING);
         animator.addUpdateListener(a -> {
             progress = (float) a.getAnimatedValue();
-            invalidate();
+            invalidate(); // Redessine à chaque frame (~60 fois/sec) pendant l'animation
         });
         animator.start();
     }
@@ -128,13 +134,16 @@ public class ArchGaugeView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+        // Sur Android Canvas, 0° est à droite (3h), donc 180° est à gauche (9h).
+        // On trace un demi-cercle de 180° (gauche) avec une amplitude de +180° (vers la droite).
         canvas.drawArc(oval, 180, 180, false, trackPaint);
         if (progress > 0f) {
             canvas.drawArc(oval, 180, 180 * progress, false, progressPaint);
         }
 
+        // Trace le repère de seuil (ex: 12.5/20) par trigonométrie polaire (cos, sin) sur le périmètre de l'arc
         if (pin >= 0f) {
-            double angle = Math.PI + Math.PI * pin;   // 180 degrees (left) to 360 degrees (right)
+            double angle = Math.PI + Math.PI * pin;   // De PI (180° gauche) à 2*PI (360° droite)
             float cx = oval.centerX(), cy = oval.centerY(), r = oval.width() / 2f;
             float inner = r - stroke * 0.9f, outer = r + stroke * 0.9f;
             canvas.drawLine(cx + (float) Math.cos(angle) * inner, cy + (float) Math.sin(angle) * inner,

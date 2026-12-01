@@ -71,7 +71,10 @@ public class OpportunityAdapter extends BaseAdapter {
         holder.tvOppCategory.setText(opportunity.getCategoryLabel());
         holder.tvOppTitle.setText(opportunity.getTitle());
         holder.tvOppInstitution.setText(opportunity.getInstitution());
+        // Applique dynamiquement la couleur, le texte et la rotation du tampon (ELIGIBLE, NON ELIGIBLE, etc.)
         StatusStyle.apply(holder.tvOppStamp, result.getStatus().name());
+        // OBLIGATOIRE sur Android pour afficher une ligne pointillée (dashGap) en XML :
+        // l'accélération matérielle (GPU) ignore les pointillés sur un <shape android:shape="line">.
         holder.viewPerforation.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
         holder.ringOppCompat.setPercent(result.getCompatibilityPercent());
 
@@ -81,6 +84,7 @@ public class OpportunityAdapter extends BaseAdapter {
             holder.tvOppReason.setText(opportunity.getNotes());
         }
 
+        // Long.MAX_VALUE est retourné par getDaysLeft() quand l'opportunité n'a pas de date limite ("En continu")
         long daysLeft = EligibilityEngine.getDaysLeft(opportunity.getDeadline());
         if (daysLeft == Long.MAX_VALUE) {
             holder.tvOppDeadline.setText(R.string.deadline_continuous);

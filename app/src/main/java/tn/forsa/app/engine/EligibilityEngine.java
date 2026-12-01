@@ -12,9 +12,19 @@ import tn.forsa.app.model.Opportunity;
 import tn.forsa.app.model.Student;
 
 /**
- * Role: Rule-based eligibility evaluator for Wijhti / Forsa.
- * Evaluates formal published criteria separately from personal fit (skills, projects, destination)
- * and calculates deadline countdowns using minSdk-24 compatible Calendar math.
+ * =========================================================================================
+ * CLASSE : EligibilityEngine (Moteur de Règles d'Éligibilité)
+ * =========================================================================================
+ * Rôle : Compare le profil de l'étudiant (Student) aux critères officiels de chaque
+ * opportunité (Opportunity) et retourne un objet EligibilityResult contenant :
+ *   1. Le statut : ELIGIBLE, POTENTIALLY_ELIGIBLE, NOT_ELIGIBLE ou INSUFFICIENT_INFO.
+ *   2. Un pourcentage de compatibilité (critères formels + adéquation personnelle).
+ *   3. La liste des raisons détaillées affichées sur la fiche de l'opportunité.
+ *
+ * Particularités techniques :
+ * - Utilise java.util.Calendar (au lieu de java.time.LocalDate) pour rester compatible avec
+ *   Android API 24 (Android 7.0 Nougat) sans désugaring supplémentaire.
+ * =========================================================================================
  */
 public class EligibilityEngine {
 
